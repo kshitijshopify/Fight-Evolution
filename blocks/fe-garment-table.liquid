@@ -1,0 +1,64 @@
+{%- doc -%}
+  Garment details + measurements from the product's custom.garment metaobject.
+  measurements JSON shape:
+  { "unit": "cm", "sizes": ["XS","S","M"], "rows": [ { "label": "Body width", "values": [46,49,52] } ] }
+{%- enddoc -%}
+{%- liquid
+  assign current = closest.product | default: product
+  assign garment = current.metafields.custom.garment.value
+  assign m = garment.measurements.value
+-%}
+{%- if garment != blank -%}
+  <div class="fe-garment" {{ block.shopify_attributes }}>
+    {%- if garment.material.value != blank -%}
+      <p>
+        {%- if garment.style_name.value != blank -%}<strong>{{ garment.style_name.value }}.</strong> {% endif -%}
+        {{ garment.material.value }}
+      </p>
+    {%- endif -%}
+    {%- if m.sizes.size > 0 -%}
+      <div class="fe-garment__scroll">
+        <table class="fe-garment__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ m.unit | default: 'cm' }}</th>
+              {%- for size in m.sizes -%}<th scope="col">{{ size }}</th>{%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in m.rows -%}
+              <tr>
+                <th scope="row">{{ row.label }}</th>
+                {%- for v in row.values -%}<td>{{ v }}</td>{%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if block.settings.note != blank -%}<p class="fe-muted fe-garment__note">{{ block.settings.note }}</p>{%- endif -%}
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="fe-muted" {{ block.shopify_attributes }}>Garment table: shows the material and size chart from the product's Garment (custom.garment).</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fe-garment { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .fe-garment p { margin: 0; }
+  .fe-garment__scroll { overflow-x: auto; }
+  .fe-garment__table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .fe-garment__table th, .fe-garment__table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--fe-border); white-space: nowrap; }
+  .fe-garment__table thead th { font-weight: 600; }
+  .fe-garment__note { font-size: 0.8125rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE garment table",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "note", "label": "Note under table", "default": "Measurements are taken flat, in centimetres." }
+  ],
+  "presets": [{ "name": "FE garment table" }]
+}
+{% endschema %}
