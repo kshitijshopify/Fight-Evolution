@@ -1,0 +1,36 @@
+/* Fight Evolution - brand layer on top of Horizon.
+   Colours, fonts, buttons and radii live in Theme settings.
+   This file only holds what settings can't: the FE teal accents
+   and a few fe- utilities used by custom blocks. */
+
+:root {
+  --fe-accent: #538ea0;      /* logo teal - accents on dark, labels, focus */
+  --fe-accent-deep: #3b7080; /* buttons with white text, link hover on light (5.5:1) */
+  --fe-muted: #5b6366;       /* secondary text (5.6:1 on background) */
+}
+
+/* Eyebrow / label, e.g. partner type */
+.fe-label {
+  font-family: var(--font-subheading--family, inherit);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fe-accent-deep);
+}
+
+.fe-muted {
+  color: var(--fe-muted);
+}
+
+/* On dark backgrounds the lighter logo teal passes contrast */
+.fe-on-dark .fe-label {
+  color: var(--fe-accent);
+}
+
+/* Accent button for dark sections and Create Your Collection CTAs */
+.fe-button-accent {
+  background-color: var(--fe-accent-deep);
+  border-color: var(--fe-accent-deep);
+  color: #fff;
+}
