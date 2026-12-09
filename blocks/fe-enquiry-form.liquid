@@ -1,5 +1,5 @@
 {%- assign form_id = 'fe-enquiry-' | append: block.id -%}
-<div class="fe-enquiry" {{ block.shopify_attributes }}>
+<div class="fe-enquiry" id="enquire" {{ block.shopify_attributes }}>
   {%- form 'contact', id: form_id, class: 'fe-enquiry__form' -%}
     {%- if form.posted_successfully? -%}
       <div class="fe-enquiry__success" role="status" tabindex="-1">

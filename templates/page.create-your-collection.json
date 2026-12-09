@@ -381,7 +381,7 @@
         "fe_text_79": {
           "type": "text",
           "settings": {
-            "text": "<h2 id=\"enquire\">Start your enquiry</h2>",
+            "text": "<h2>Start your enquiry</h2>",
             "width": "100%",
             "type_preset": "h2"
           },
