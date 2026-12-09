@@ -6,7 +6,7 @@
         "media_type_1": "image",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
-        "custom_mobile_media": true,
+        "custom_mobile_media": false,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
         "open_in_new_tab": false,
@@ -23,13 +23,14 @@
         "section_height_custom": 50,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
-        "overlay_color": "#0F111280",
+        "overlay_color": "#0F111299",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 100,
-        "padding-block-end": 80
+        "padding-block-end": 80,
+        "image_1": "shopify://shop_images/fe-hero-fighter.jpg"
       },
       "blocks": {
         "fe_text_1": {
@@ -77,7 +78,7 @@
               "type": "button",
               "settings": {
                 "label": "Shop Fight Evolution",
-                "link": "/collections/fight-evolution-clothing",
+                "link": "/collections/fight-evolution",
                 "style_class": "button-custom",
                 "custom_button_background": "#FFFFFF",
                 "custom_button_text": "#111213",
@@ -296,7 +297,7 @@
         }
       },
       "settings": {
-        "collection": "",
+        "collection": "all-products",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,
@@ -349,7 +350,10 @@
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
-          "settings": {},
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/fe-promo-gym-sparring.jpg"
+          },
           "blocks": {},
           "static": true
         },
@@ -413,9 +417,14 @@
     "fe_categories": {
       "type": "collection-list",
       "settings": {
-        "collection_list": [],
+        "collection_list": [
+          "hoodies",
+          "t-shirts",
+          "fight-evolution",
+          "supafight"
+        ],
         "layout_type": "grid",
-        "columns": 5,
+        "columns": 4,
         "mobile_columns": "2",
         "carousel_on_mobile": true,
         "columns_gap": 16,
@@ -661,7 +670,7 @@
         }
       },
       "settings": {
-        "collection": "",
+        "collection": "fight-evolution",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,
@@ -693,7 +702,10 @@
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
-          "settings": {},
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/fe-about-training.jpg"
+          },
           "blocks": {},
           "static": true
         },

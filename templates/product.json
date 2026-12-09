@@ -1039,7 +1039,7 @@
         "padding-block-end": 56,
         "source": "collection",
         "show_on": "all",
-        "collection": ""
+        "collection": "fight-evolution"
       }
     },
     "fe_rail_featured_partners": {
@@ -1245,7 +1245,7 @@
         "padding-block-end": 56,
         "source": "collection",
         "show_on": "house_products",
-        "collection": ""
+        "collection": "supafight"
       }
     }
   },

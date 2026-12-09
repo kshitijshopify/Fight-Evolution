@@ -49,7 +49,7 @@
         "fe_menu_shop": {
           "type": "menu",
           "settings": {
-            "menu": "footer-shop",
+            "menu": "fe-footer-shop",
             "heading": "Shop",
             "heading_preset": "h6",
             "link_preset": "paragraph",
@@ -60,7 +60,7 @@
         "fe_menu_partners": {
           "type": "menu",
           "settings": {
-            "menu": "footer-partners",
+            "menu": "fe-footer-partners",
             "heading": "Partners",
             "heading_preset": "h6",
             "link_preset": "paragraph",
@@ -71,7 +71,7 @@
         "fe_menu_help": {
           "type": "menu",
           "settings": {
-            "menu": "footer-help",
+            "menu": "fe-footer-help",
             "heading": "Help",
             "heading_preset": "h6",
             "link_preset": "paragraph",
