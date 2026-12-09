@@ -60,7 +60,7 @@
           "settings": {
             "text": "<h2>Run a gym, fight or promote?</h2>",
             "width": "100%",
-            "type_preset": "h3",
+            "type_preset": "h2",
             "text_color": "#FFFFFF"
           },
           "blocks": {}
