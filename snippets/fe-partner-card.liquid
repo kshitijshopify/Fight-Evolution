@@ -15,7 +15,7 @@
   assign p_location = mf.location.value
   assign p_disciplines = mf.disciplines.value | join: ' · '
   assign p_logo = mf.logo.value
-  assign p_banner = partner.image
+  assign p_banner = mf.banner.value | default: partner.image
 -%}
 {%- if p_name != blank -%}
   <a

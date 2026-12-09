@@ -9,7 +9,7 @@
 -%}
 {%- if p_name != blank -%}
   {%- liquid
-    assign banner = partner.image
+    assign banner = mf.banner.value | default: partner.image
     assign banner_mobile = mf.banner_mobile.value | default: banner
     assign logo = mf.logo.value
     assign disciplines = mf.disciplines.value
