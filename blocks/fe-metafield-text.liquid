@@ -1,0 +1,26 @@
+{%- liquid
+  assign current = closest.product | default: product
+  assign field = current.metafields.custom[block.settings.key]
+-%}
+{%- if field != blank and field.value != blank -%}
+  <div class="rte fe-metafield-text" {{ block.shopify_attributes }}>{{ field | metafield_tag }}</div>
+{%- elsif request.design_mode -%}
+  <p class="fe-muted" {{ block.shopify_attributes }}>Shows the product's custom.{{ block.settings.key }} metafield. Empty for this product.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FE product detail text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "key",
+      "label": "Metafield key (custom namespace)",
+      "default": "fit",
+      "info": "e.g. fit or print_details"
+    }
+  ],
+  "presets": [{ "name": "FE product detail text" }]
+}
+{% endschema %}
