@@ -8,14 +8,14 @@
         "padding-block-end": 48
       },
       "blocks": {
-        "fe_phero_44": {
+        "fe_phero_40": {
           "type": "fe-partner-hero",
           "settings": {},
           "blocks": {}
         }
       },
       "block_order": [
-        "fe_phero_44"
+        "fe_phero_40"
       ]
     },
     "fe_merch": {
@@ -216,7 +216,7 @@
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "background_color": "#FFFFFF",
+        "background_color": "{{ settings.color_palette.color1 }}",
         "padding-block-start": 64,
         "padding-block-end": 64,
         "source": "partner",
@@ -231,20 +231,20 @@
         "padding-block-end": 72
       },
       "blocks": {
-        "fe_bio_45": {
+        "fe_bio_41": {
           "type": "fe-partner-bio",
           "settings": {},
           "blocks": {}
         },
-        "fe_aff_46": {
+        "fe_aff_42": {
           "type": "fe-partner-affiliations",
           "settings": {},
           "blocks": {}
         }
       },
       "block_order": [
-        "fe_bio_45",
-        "fe_aff_46"
+        "fe_bio_41",
+        "fe_aff_42"
       ]
     },
     "fe_cta": {
@@ -256,7 +256,7 @@
         "padding-block-end": 64
       },
       "blocks": {
-        "fe_text_47": {
+        "fe_text_43": {
           "type": "text",
           "settings": {
             "text": "<h2>Run a gym, fight or promote?</h2>",
@@ -266,7 +266,7 @@
           },
           "blocks": {}
         },
-        "fe_text_48": {
+        "fe_text_44": {
           "type": "text",
           "settings": {
             "text": "<p>Get your own profile and merchandise collection - we handle production and fulfilment.</p>",
@@ -276,7 +276,7 @@
           },
           "blocks": {}
         },
-        "fe_button_49": {
+        "fe_button_45": {
           "type": "button",
           "settings": {
             "label": "Create Your Collection",
@@ -290,9 +290,9 @@
         }
       },
       "block_order": [
-        "fe_text_47",
-        "fe_text_48",
-        "fe_button_49"
+        "fe_text_43",
+        "fe_text_44",
+        "fe_button_45"
       ]
     }
   },

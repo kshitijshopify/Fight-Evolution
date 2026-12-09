@@ -83,15 +83,15 @@
   .fe-events__header h2 { margin: 0; }
   .fe-events__filters { display: flex; flex-wrap: wrap; gap: 16px; }
   .fe-events__filters label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; font-weight: 500; }
-  .fe-events__filters select { min-height: 44px; min-width: 200px; padding: 0 12px; border: 1px solid var(--fe-border); background: #fff; font: inherit; }
+  .fe-events__filters select { min-height: 44px; min-width: 200px; padding: 0 12px; border: 1px solid var(--fe-border); background: var(--fe-surface); font: inherit; }
   .fe-events__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-  .fe-event-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--fe-border); }
+  .fe-event-card { display: flex; flex-direction: column; background: var(--fe-surface); border: 1px solid var(--fe-border); }
   .fe-event-card[hidden] { display: none; }
-  .fe-event-card__poster { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #e6eaeb; }
+  .fe-event-card__poster { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--fe-surface-2); }
   .fe-event-card__poster img, .fe-event-card__poster svg { width: 100%; height: 100%; object-fit: cover; display: block; }
   .fe-event-card__date {
     position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; align-items: center;
-    min-width: 56px; padding: 8px 6px; background: #111213; color: #fff; line-height: 1;
+    min-width: 56px; padding: 8px 6px; background: var(--fe-accent-deep); color: #fff; line-height: 1;
   }
   .fe-event-card__day { font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem; }
   .fe-event-card__month { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; color: var(--fe-accent); }

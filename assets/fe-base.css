@@ -4,10 +4,14 @@
    and a few fe- utilities used by custom blocks. */
 
 :root {
-  --fe-accent: #538ea0;      /* logo teal - accents on dark, labels, focus */
-  --fe-accent-deep: #3b7080; /* buttons with white text, link hover on light (5.5:1) */
-  --fe-muted: #5b6366;       /* secondary text (5.6:1 on background) */
-  --fe-border: #dce1e2;      /* matches palette color2 */
+  --fe-page: #0f1112;        /* page background (palette background) */
+  --fe-surface: #1a1d1f;     /* cards and alternate bands (palette color1) */
+  --fe-surface-2: #24282b;   /* image wells, logo discs */
+  --fe-ink: #f4f5f5;         /* primary text (palette foreground) */
+  --fe-accent: #538ea0;      /* logo teal - labels, links, focus (5.3:1 on page) */
+  --fe-accent-deep: #3b7080; /* filled buttons with white text */
+  --fe-muted: #9aa3a6;       /* secondary text (7.4:1 on page) */
+  --fe-border: #2a2f32;      /* matches palette color2 */
 }
 
 /* Eyebrow / label, e.g. partner type */
@@ -17,7 +21,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fe-accent-deep);
+  color: var(--fe-accent);
 }
 
 .fe-muted {
@@ -41,22 +45,22 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #fff;
+  background: var(--fe-surface);
   border: 1px solid var(--fe-border);
   color: inherit;
   text-decoration: none;
   transition: border-color 0.2s ease;
 }
-.fe-partner-card:hover { border-color: var(--fe-accent-deep); }
-.fe-partner-card:focus-visible { outline: 2px solid var(--fe-accent-deep); outline-offset: 2px; }
-.fe-partner-card__banner { aspect-ratio: 16 / 7; overflow: hidden; background: #e6eaeb; }
+.fe-partner-card:hover { border-color: var(--fe-accent); }
+.fe-partner-card:focus-visible { outline: 2px solid var(--fe-accent); outline-offset: 2px; }
+.fe-partner-card__banner { aspect-ratio: 16 / 7; overflow: hidden; background: var(--fe-surface-2); }
 .fe-partner-card__banner img,
 .fe-partner-card__banner svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fe-partner-card__body { display: flex; align-items: center; gap: 16px; padding: 20px; flex: 1; }
 .fe-partner-card--compact .fe-partner-card__body { padding: 12px; }
 .fe-partner-card__logo {
   flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-  display: grid; place-items: center; background: #e6eaeb;
+  display: grid; place-items: center; background: var(--fe-surface-2);
   font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem;
 }
 .fe-partner-card--compact .fe-partner-card__logo { width: 44px; height: 44px; font-size: 1rem; }
@@ -68,7 +72,7 @@
 .fe-partner-card__cta { font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
 @media (max-width: 749px) { .fe-partner-card__cta { display: none; } }
 
-.fe-placeholder { width: 100%; height: 100%; fill: #b9c2c5; background: #e6eaeb; }
+.fe-placeholder { width: 100%; height: 100%; fill: #b9c2c5; background: var(--fe-surface-2); }
 
 .fe-link {
   font-weight: 500;
@@ -76,4 +80,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.fe-link:hover { color: var(--fe-accent-deep); }
+.fe-link:hover { color: var(--fe-accent); }
+
+/* Partner cards sitting on a surface band (homepage) use the page tone for contrast */
+.fe-partner-cards .fe-partner-card { background: var(--fe-page); }

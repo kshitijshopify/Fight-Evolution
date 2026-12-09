@@ -33,7 +33,7 @@
         "image_1": "shopify://shop_images/fe-partner-banner-gym-ring.jpg"
       },
       "blocks": {
-        "fe_text_51": {
+        "fe_text_47": {
           "type": "text",
           "settings": {
             "text": "<p>For fighters, gyms and promotions</p>",
@@ -43,7 +43,7 @@
           },
           "blocks": {}
         },
-        "fe_text_52": {
+        "fe_text_48": {
           "type": "text",
           "settings": {
             "text": "<h1>Create your collection.</h1>",
@@ -54,7 +54,7 @@
           },
           "blocks": {}
         },
-        "fe_text_53": {
+        "fe_text_49": {
           "type": "text",
           "settings": {
             "text": "<p>Your own merchandise collection and profile on Fight Evolution. We set it up and handle production, checkout and fulfilment - you share it with your supporters and earn commission on eligible sales.</p>",
@@ -65,7 +65,7 @@
           },
           "blocks": {}
         },
-        "fe_button_54": {
+        "fe_button_50": {
           "type": "button",
           "settings": {
             "label": "Start your enquiry",
@@ -79,10 +79,10 @@
         }
       },
       "block_order": [
-        "fe_text_51",
-        "fe_text_52",
-        "fe_text_53",
-        "fe_button_54"
+        "fe_text_47",
+        "fe_text_48",
+        "fe_text_49",
+        "fe_button_50"
       ]
     },
     "fe_how": {
@@ -93,7 +93,7 @@
         "padding-block-end": 88
       },
       "blocks": {
-        "fe_text_55": {
+        "fe_text_51": {
           "type": "text",
           "settings": {
             "text": "<h2>How it works</h2>",
@@ -102,7 +102,7 @@
           },
           "blocks": {}
         },
-        "fe_group_68": {
+        "fe_group_64": {
           "type": "group",
           "settings": {
             "content_direction": "row",
@@ -111,7 +111,7 @@
             "vertical_on_mobile": true
           },
           "blocks": {
-            "fe_group_58": {
+            "fe_group_54": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -119,17 +119,17 @@
                 "width": "fill"
               },
               "blocks": {
-                "fe_text_56": {
+                "fe_text_52": {
                   "type": "text",
                   "settings": {
                     "text": "<p>01</p>",
                     "width": "100%",
                     "type_preset": "h6",
-                    "text_color": "#3B7080"
+                    "text_color": "#538EA0"
                   },
                   "blocks": {}
                 },
-                "fe_text_57": {
+                "fe_text_53": {
                   "type": "text",
                   "settings": {
                     "text": "<h4>Get in touch</h4><p>Tell us who you are and what you have in mind.</p>",
@@ -140,11 +140,11 @@
                 }
               },
               "block_order": [
-                "fe_text_56",
-                "fe_text_57"
+                "fe_text_52",
+                "fe_text_53"
               ]
             },
-            "fe_group_61": {
+            "fe_group_57": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -152,17 +152,17 @@
                 "width": "fill"
               },
               "blocks": {
-                "fe_text_59": {
+                "fe_text_55": {
                   "type": "text",
                   "settings": {
                     "text": "<p>02</p>",
                     "width": "100%",
                     "type_preset": "h6",
-                    "text_color": "#3B7080"
+                    "text_color": "#538EA0"
                   },
                   "blocks": {}
                 },
-                "fe_text_60": {
+                "fe_text_56": {
                   "type": "text",
                   "settings": {
                     "text": "<h4>We build your collection</h4><p>We work with you on your merchandise and set up your profile and collection page.</p>",
@@ -173,11 +173,11 @@
                 }
               },
               "block_order": [
-                "fe_text_59",
-                "fe_text_60"
+                "fe_text_55",
+                "fe_text_56"
               ]
             },
-            "fe_group_64": {
+            "fe_group_60": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -185,17 +185,17 @@
                 "width": "fill"
               },
               "blocks": {
-                "fe_text_62": {
+                "fe_text_58": {
                   "type": "text",
                   "settings": {
                     "text": "<p>03</p>",
                     "width": "100%",
                     "type_preset": "h6",
-                    "text_color": "#3B7080"
+                    "text_color": "#538EA0"
                   },
                   "blocks": {}
                 },
-                "fe_text_63": {
+                "fe_text_59": {
                   "type": "text",
                   "settings": {
                     "text": "<h4>You share it</h4><p>Promote your collection with your own link and QR code.</p>",
@@ -206,11 +206,11 @@
                 }
               },
               "block_order": [
-                "fe_text_62",
-                "fe_text_63"
+                "fe_text_58",
+                "fe_text_59"
               ]
             },
-            "fe_group_67": {
+            "fe_group_63": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -218,17 +218,17 @@
                 "width": "fill"
               },
               "blocks": {
-                "fe_text_65": {
+                "fe_text_61": {
                   "type": "text",
                   "settings": {
                     "text": "<p>04</p>",
                     "width": "100%",
                     "type_preset": "h6",
-                    "text_color": "#3B7080"
+                    "text_color": "#538EA0"
                   },
                   "blocks": {}
                 },
-                "fe_text_66": {
+                "fe_text_62": {
                   "type": "text",
                   "settings": {
                     "text": "<h4>We handle the rest</h4><p>Production, checkout, shipping and customer service - all done by Fight Evolution.</p>",
@@ -239,34 +239,34 @@
                 }
               },
               "block_order": [
-                "fe_text_65",
-                "fe_text_66"
+                "fe_text_61",
+                "fe_text_62"
               ]
             }
           },
           "block_order": [
-            "fe_group_58",
-            "fe_group_61",
-            "fe_group_64",
-            "fe_group_67"
+            "fe_group_54",
+            "fe_group_57",
+            "fe_group_60",
+            "fe_group_63"
           ]
         }
       },
       "block_order": [
-        "fe_text_55",
-        "fe_group_68"
+        "fe_text_51",
+        "fe_group_64"
       ]
     },
     "fe_benefits": {
       "type": "section",
       "settings": {
-        "background_color": "#FFFFFF",
+        "background_color": "{{ settings.color_palette.color1 }}",
         "gap": 40,
         "padding-block-start": 88,
         "padding-block-end": 88
       },
       "blocks": {
-        "fe_text_69": {
+        "fe_text_65": {
           "type": "text",
           "settings": {
             "text": "<h2>What you get</h2>",
@@ -275,7 +275,7 @@
           },
           "blocks": {}
         },
-        "fe_group_74": {
+        "fe_group_70": {
           "type": "group",
           "settings": {
             "content_direction": "row",
@@ -284,7 +284,7 @@
             "vertical_on_mobile": true
           },
           "blocks": {
-            "fe_text_70": {
+            "fe_text_66": {
               "type": "text",
               "settings": {
                 "text": "<h4>Dedicated profile and collection</h4><p>A page for your fighter, gym or promotion with your merchandise near the top.</p>",
@@ -293,7 +293,7 @@
               },
               "blocks": {}
             },
-            "fe_text_71": {
+            "fe_text_67": {
               "type": "text",
               "settings": {
                 "text": "<h4>No stock, no fulfilment</h4><p>No upfront stock to buy or orders to pack.</p>",
@@ -302,7 +302,7 @@
               },
               "blocks": {}
             },
-            "fe_text_72": {
+            "fe_text_68": {
               "type": "text",
               "settings": {
                 "text": "<h4>Potential additional income</h4><p>Commission on eligible sales of your collection.</p>",
@@ -311,7 +311,7 @@
               },
               "blocks": {}
             },
-            "fe_text_73": {
+            "fe_text_69": {
               "type": "text",
               "settings": {
                 "text": "<h4>Direct links and QR codes</h4><p>Easy to share online, at your gym or on fight night.</p>",
@@ -322,16 +322,16 @@
             }
           },
           "block_order": [
-            "fe_text_70",
-            "fe_text_71",
-            "fe_text_72",
-            "fe_text_73"
+            "fe_text_66",
+            "fe_text_67",
+            "fe_text_68",
+            "fe_text_69"
           ]
         }
       },
       "block_order": [
-        "fe_text_69",
-        "fe_group_74"
+        "fe_text_65",
+        "fe_group_70"
       ]
     },
     "fe_extras": {
@@ -345,7 +345,7 @@
         "padding-block-end": 88
       },
       "blocks": {
-        "fe_group_76": {
+        "fe_group_72": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -353,7 +353,7 @@
             "width": "fill"
           },
           "blocks": {
-            "fe_text_75": {
+            "fe_text_71": {
               "type": "text",
               "settings": {
                 "text": "<h3>Team and staff personalisation</h3><p>Approved partners can request personalisation such as Coach, Head Coach, Fighter or names on selected team and staff items, at no extra charge. Requests are made through your authorised partner contact.</p>",
@@ -364,10 +364,10 @@
             }
           },
           "block_order": [
-            "fe_text_75"
+            "fe_text_71"
           ]
         },
-        "fe_group_78": {
+        "fe_group_74": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -375,7 +375,7 @@
             "width": "fill"
           },
           "blocks": {
-            "fe_text_77": {
+            "fe_text_73": {
               "type": "text",
               "settings": {
                 "text": "<h3>Bulk orders</h3><p>Need team or event merchandise in volume? Bulk orders are quoted individually, with a minimum of 30 units. Mention it in your enquiry.</p>",
@@ -386,25 +386,25 @@
             }
           },
           "block_order": [
-            "fe_text_77"
+            "fe_text_73"
           ]
         }
       },
       "block_order": [
-        "fe_group_76",
-        "fe_group_78"
+        "fe_group_72",
+        "fe_group_74"
       ]
     },
     "fe_enquire": {
       "type": "section",
       "settings": {
-        "background_color": "#FFFFFF",
+        "background_color": "{{ settings.color_palette.color1 }}",
         "gap": 20,
         "padding-block-start": 88,
         "padding-block-end": 96
       },
       "blocks": {
-        "fe_text_79": {
+        "fe_text_75": {
           "type": "text",
           "settings": {
             "text": "<h2>Start your enquiry</h2>",
@@ -413,7 +413,7 @@
           },
           "blocks": {}
         },
-        "fe_text_80": {
+        "fe_text_76": {
           "type": "text",
           "settings": {
             "text": "<p>Tell us a little about yourself and we will be in touch.</p>",
@@ -422,16 +422,16 @@
           },
           "blocks": {}
         },
-        "fe_form_81": {
+        "fe_form_77": {
           "type": "fe-enquiry-form",
           "settings": {},
           "blocks": {}
         }
       },
       "block_order": [
-        "fe_text_79",
-        "fe_text_80",
-        "fe_form_81"
+        "fe_text_75",
+        "fe_text_76",
+        "fe_form_77"
       ]
     }
   },

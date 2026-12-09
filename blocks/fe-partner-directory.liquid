@@ -51,13 +51,13 @@
   .fe-directory__controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
   .fe-directory__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .fe-directory__tab {
-    min-height: 44px; padding: 0 18px; border: 1px solid var(--fe-border); background: #fff;
+    min-height: 44px; padding: 0 18px; border: 1px solid var(--fe-border); background: var(--fe-surface);
     font: inherit; font-weight: 500; cursor: pointer; color: inherit;
   }
-  .fe-directory__tab[aria-pressed='true'] { background: var(--color-foreground, #111213); border-color: var(--color-foreground, #111213); color: #fff; }
+  .fe-directory__tab[aria-pressed='true'] { background: var(--fe-ink); border-color: var(--fe-ink); color: var(--fe-page); }
   .fe-directory__search input {
     min-height: 44px; width: min(320px, 100%); padding: 0 14px; border: 1px solid var(--fe-border);
-    background: #fff; font: inherit;
+    background: var(--fe-surface); font: inherit;
   }
   .fe-directory__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
   .fe-directory__item[hidden] { display: none; }

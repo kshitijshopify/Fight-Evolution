@@ -293,18 +293,55 @@
                 "dividers": true
               },
               "blocks": {
-                "fe_row_31": {
+                "fe_row_27": {
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Fit",
                     "open_by_default": true
                   },
                   "blocks": {
-                    "fe_mf_30": {
+                    "fe_mf_26": {
                       "type": "fe-metafield-text",
                       "settings": {
                         "key": "fit",
                         "fallback": "<p>See Garment &amp; measurements for exact sizing. Between sizes? Email nadav@fightevolution.com.au and we will help.</p>"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "fe_mf_26"
+                  ]
+                },
+                "fe_row_29": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Garment & measurements",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "fe_garment_28": {
+                      "type": "fe-garment-table",
+                      "settings": {},
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "fe_garment_28"
+                  ]
+                },
+                "fe_row_31": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Print & embroidery",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "fe_mf_30": {
+                      "type": "fe-metafield-text",
+                      "settings": {
+                        "key": "print_details",
+                        "fallback": "<p>Print and embroidery placement is shown in the product photos and description.</p>"
                       },
                       "blocks": {}
                     }
@@ -316,48 +353,11 @@
                 "fe_row_33": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "Garment & measurements",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "fe_garment_32": {
-                      "type": "fe-garment-table",
-                      "settings": {},
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "fe_garment_32"
-                  ]
-                },
-                "fe_row_35": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Print & embroidery",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "fe_mf_34": {
-                      "type": "fe-metafield-text",
-                      "settings": {
-                        "key": "print_details",
-                        "fallback": "<p>Print and embroidery placement is shown in the product photos and description.</p>"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "fe_mf_34"
-                  ]
-                },
-                "fe_row_37": {
-                  "type": "_accordion-row",
-                  "settings": {
                     "heading": "Production & dispatch",
                     "open_by_default": false
                   },
                   "blocks": {
-                    "fe_text_36": {
+                    "fe_text_32": {
                       "type": "text",
                       "settings": {
                         "text": "<p>Most items are made to order. Allow approximately 2-7 business days for production and dispatch, plus shipping time.</p>",
@@ -368,17 +368,17 @@
                     }
                   },
                   "block_order": [
-                    "fe_text_36"
+                    "fe_text_32"
                   ]
                 },
-                "fe_row_39": {
+                "fe_row_35": {
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Shipping & returns",
                     "open_by_default": false
                   },
                   "blocks": {
-                    "fe_text_38": {
+                    "fe_text_34": {
                       "type": "text",
                       "settings": {
                         "text": "<p>AUD $10 standard Australian shipping, free on orders over $100. 14-day size exchanges on unworn items - the customer pays return and replacement shipping. Your rights under Australian Consumer Law are not affected.</p><p><a href=\"/pages/returns-exchanges\">Returns & exchanges</a></p>",
@@ -389,16 +389,16 @@
                     }
                   },
                   "block_order": [
-                    "fe_text_38"
+                    "fe_text_34"
                   ]
                 }
               },
               "block_order": [
+                "fe_row_27",
+                "fe_row_29",
                 "fe_row_31",
                 "fe_row_33",
-                "fe_row_35",
-                "fe_row_37",
-                "fe_row_39"
+                "fe_row_35"
               ]
             }
           },

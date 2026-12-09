@@ -1,0 +1,78 @@
+{%- doc -%}
+  Numbered feature list (01-04) with a title and short text per item.
+  Used on the homepage "Create your own collection" band.
+{%- enddoc -%}
+{%- liquid
+  assign count = 0
+  for i in (1..5)
+    assign key = 'title_' | append: i
+    if block.settings[key] != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 -%}
+  <ol class="fe-numbered-list" {{ block.shopify_attributes }}>
+    {%- assign n = 0 -%}
+    {%- for i in (1..5) -%}
+      {%- assign t_key = 'title_' | append: i -%}
+      {%- assign b_key = 'text_' | append: i -%}
+      {%- if block.settings[t_key] != blank -%}
+        {%- assign n = n | plus: 1 -%}
+        <li class="fe-numbered-list__item">
+          <span class="fe-numbered-list__num" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
+          <div class="fe-numbered-list__body">
+            <h3 class="fe-numbered-list__title">{{ block.settings[t_key] }}</h3>
+            {%- if block.settings[b_key] != blank -%}
+              <p class="fe-numbered-list__text">{{ block.settings[b_key] }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+{%- elsif request.design_mode -%}
+  <p class="fe-muted" {{ block.shopify_attributes }}>Add item titles to show the numbered list.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fe-numbered-list { list-style: none; margin: 0; padding: 0; width: 100%; counter-reset: none; }
+  .fe-numbered-list__item {
+    display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: baseline;
+    padding: 22px 0; border-top: 1px solid var(--fe-border);
+  }
+  .fe-numbered-list__item:last-child { border-bottom: 1px solid var(--fe-border); }
+  .fe-numbered-list__num {
+    font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem; line-height: 1;
+    color: var(--fe-accent); letter-spacing: 0.02em;
+  }
+  .fe-numbered-list__title {
+    margin: 0 0 6px; font-family: var(--font-heading--family); font-weight: 700;
+    font-size: 1.125rem; line-height: 1.3; text-transform: none;
+  }
+  .fe-numbered-list__text { margin: 0; color: var(--fe-muted); font-size: 0.9375rem; line-height: 1.55; }
+  @media (max-width: 749px) {
+    .fe-numbered-list__item { grid-template-columns: 48px 1fr; padding: 18px 0; }
+    .fe-numbered-list__num { font-size: 1.25rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE numbered list",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "title_1", "label": "Item 1 title" },
+    { "type": "textarea", "id": "text_1", "label": "Item 1 text" },
+    { "type": "text", "id": "title_2", "label": "Item 2 title" },
+    { "type": "textarea", "id": "text_2", "label": "Item 2 text" },
+    { "type": "text", "id": "title_3", "label": "Item 3 title" },
+    { "type": "textarea", "id": "text_3", "label": "Item 3 text" },
+    { "type": "text", "id": "title_4", "label": "Item 4 title" },
+    { "type": "textarea", "id": "text_4", "label": "Item 4 text" },
+    { "type": "text", "id": "title_5", "label": "Item 5 title" },
+    { "type": "textarea", "id": "text_5", "label": "Item 5 text" }
+  ],
+  "presets": [{ "name": "FE numbered list" }]
+}
+{% endschema %}

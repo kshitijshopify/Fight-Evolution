@@ -52,14 +52,14 @@
         "padding-block-end": 80
       },
       "blocks": {
-        "fe_dir_40": {
+        "fe_dir_36": {
           "type": "fe-partner-directory",
           "settings": {},
           "blocks": {}
         }
       },
       "block_order": [
-        "fe_dir_40"
+        "fe_dir_36"
       ]
     },
     "fe_cta": {
@@ -71,7 +71,7 @@
         "padding-block-end": 64
       },
       "blocks": {
-        "fe_text_41": {
+        "fe_text_37": {
           "type": "text",
           "settings": {
             "text": "<h2>Run a gym, fight or promote?</h2>",
@@ -81,7 +81,7 @@
           },
           "blocks": {}
         },
-        "fe_text_42": {
+        "fe_text_38": {
           "type": "text",
           "settings": {
             "text": "<p>Get your own profile and merchandise collection - we handle production and fulfilment.</p>",
@@ -91,7 +91,7 @@
           },
           "blocks": {}
         },
-        "fe_button_43": {
+        "fe_button_39": {
           "type": "button",
           "settings": {
             "label": "Create Your Collection",
@@ -105,9 +105,9 @@
         }
       },
       "block_order": [
-        "fe_text_41",
-        "fe_text_42",
-        "fe_button_43"
+        "fe_text_37",
+        "fe_text_38",
+        "fe_button_39"
       ]
     }
   },
