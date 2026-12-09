@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "footer",
   "name": "t:names.footer",
@@ -14,133 +5,146 @@
     "footer_m9NzUG": {
       "type": "footer",
       "blocks": {
-        "group_H6VpwJ": {
+        "fe_brand": {
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 6,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "open_in_new_tab": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "gap": 12,
+            "width": "fill"
           },
           "blocks": {
-            "text_LWt8Pz": {
-              "type": "text",
+            "fe_logo": {
+              "type": "logo",
               "settings": {
-                "text": "<h2>Join our email list</h2>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "unit": "pixel",
+                "pixel_height": 32
               },
               "blocks": {}
             },
-            "text_f9CFLH": {
+            "fe_brand_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Get exclusive deals and early access to new products.</p>",
+                "text": "<p>Clothing and merchandise for combat sports. Proudly Australian.</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "rte"
+              },
+              "blocks": {}
+            },
+            "fe_brand_email": {
+              "type": "text",
+              "settings": {
+                "text": "<p><a href=\"mailto:nadav@fightevolution.com.au\">nadav@fightevolution.com.au</a></p>",
+                "width": "100%",
+                "type_preset": "rte"
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "text_LWt8Pz",
-            "text_f9CFLH"
+            "fe_logo",
+            "fe_brand_text",
+            "fe_brand_email"
           ]
         },
-        "email_signup_crihX7": {
-          "type": "email-signup",
+        "fe_menu_shop": {
+          "type": "menu",
           "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "heading_preset": "h3",
-            "border_style": "all",
-            "input_style": "custom",
-            "border_width": 1,
-            "border_radius": 100,
-            "input_background_color": "{{ settings.color_palette.background }}",
-            "input_text_color": "{{ settings.color_palette.color1 }}",
-            "input_border_color": "{{ settings.color_palette.color2 }}",
-            "input_type_preset": "paragraph",
-            "style_class": "button-unstyled",
-            "display_type": "arrow",
-            "label": "Sign up",
-            "integrated_button": true,
-            "button_type_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "menu": "footer-shop",
+            "heading": "Shop",
+            "heading_preset": "h6",
+            "link_preset": "paragraph",
+            "menu_spacing": 10
           },
           "blocks": {}
+        },
+        "fe_menu_partners": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer-partners",
+            "heading": "Partners",
+            "heading_preset": "h6",
+            "link_preset": "paragraph",
+            "menu_spacing": 10
+          },
+          "blocks": {}
+        },
+        "fe_menu_help": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer-help",
+            "heading": "Help",
+            "heading_preset": "h6",
+            "link_preset": "paragraph",
+            "menu_spacing": 10
+          },
+          "blocks": {}
+        },
+        "fe_newsletter": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 10,
+            "width": "fill"
+          },
+          "blocks": {
+            "fe_news_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Stay in the loop</h2>",
+                "width": "100%",
+                "type_preset": "h5"
+              },
+              "blocks": {}
+            },
+            "fe_news_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>New drops and partner collections. No spam.</p>",
+                "width": "100%",
+                "type_preset": "rte"
+              },
+              "blocks": {}
+            },
+            "fe_news_form": {
+              "type": "email-signup",
+              "settings": {
+                "width": "fill",
+                "border_style": "all",
+                "input_style": "custom",
+                "border_width": 1,
+                "border_radius": 0,
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.color2 }}",
+                "style_class": "button",
+                "display_type": "text",
+                "label": "Subscribe",
+                "integrated_button": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "fe_news_heading",
+            "fe_news_text",
+            "fe_news_form"
+          ]
         }
       },
       "block_order": [
-        "group_H6VpwJ",
-        "email_signup_crihX7"
+        "fe_brand",
+        "fe_menu_shop",
+        "fe_menu_partners",
+        "fe_menu_help",
+        "fe_newsletter"
       ],
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
-        "gap": 20,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 30,
-        "padding-block-end": 30
+        "gap": 40,
+        "background_color": "#FFFFFF",
+        "padding-block-start": 56,
+        "padding-block-end": 40
       }
     },
     "footer_utilities_jLGE8U": {
@@ -149,7 +153,7 @@
         "footer_copyright_jweRK8": {
           "type": "footer-copyright",
           "settings": {
-            "show_powered_by": true,
+            "show_powered_by": false,
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -165,13 +169,7 @@
         },
         "social_links_Ew63Kq": {
           "type": "social-links",
-          "settings": {
-            "facebook_url": "https://www.facebook.com/",
-            "instagram_url": "https://www.instagram.com/",
-            "youtube_url": "https://www.youtube.com/",
-            "tiktok_url": "https://www.tiktok.com/",
-            "twitter_url": "https://x.com/"
-          },
+          "settings": {},
           "blocks": {}
         }
       },
@@ -186,7 +184,7 @@
         "gap": 24,
         "divider_thickness": 1,
         "divider_color": "{{ settings.color_palette.color2 }}",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#FFFFFF",
         "padding-block-start": 20,
         "padding-block-end": 48
       }
