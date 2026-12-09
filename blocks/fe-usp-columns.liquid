@@ -1,0 +1,121 @@
+{%- doc -%}
+  Icons with text: up to 4 USP columns (icon, short title, one line of text).
+  Used on the homepage directly under the hero.
+{%- enddoc -%}
+{%- liquid
+  assign count = 0
+  for i in (1..4)
+    assign key = 'title_' | append: i
+    if block.settings[key] != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 -%}
+  <ul class="fe-usp" style="--fe-usp-cols: {{ count }};" {{ block.shopify_attributes }}>
+    {%- for i in (1..4) -%}
+      {%- assign t_key = 'title_' | append: i -%}
+      {%- assign b_key = 'text_' | append: i -%}
+      {%- assign i_key = 'icon_' | append: i -%}
+      {%- assign icon = block.settings[i_key] -%}
+      {%- if block.settings[t_key] != blank -%}
+        <li class="fe-usp__item">
+          <span class="fe-usp__icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              {%- case icon -%}
+                {%- when 'shipping' -%}
+                  <path d="M3 6.5h11v9H3zM14 9.5h3.5L21 13v2.5h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>
+                {%- when 'clock' -%}
+                  <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+                {%- when 'exchange' -%}
+                  <path d="M4 9a8 8 0 0113.7-3.3L20 8M20 4v4h-4M20 15a8 8 0 01-13.7 3.3L4 16M4 20v-4h4"/>
+                {%- when 'heart' -%}
+                  <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>
+                {%- when 'quality' -%}
+                  <path d="M12 3l7 2.8V11c0 4.6-3 8-7 10-4-2-7-5.4-7-10V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>
+                {%- when 'location' -%}
+                  <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>
+                {%- when 'community' -%}
+                  <circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3.2 2.7-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.4-.3 4.2 1.2 4.5 4.3"/>
+                {%- when 'trophy' -%}
+                  <path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4.5c0 3 1.2 4.5 3.5 5M16 6h3.5c0 3-1.2 4.5-3.5 5M12 13v4M8.5 20h7M10 17h4"/>
+                {%- else -%}
+                  <path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.6 1-5.7-4.1-4 5.7-.8z"/>
+              {%- endcase -%}
+            </svg>
+          </span>
+          <div class="fe-usp__body">
+            <h3 class="fe-usp__title">{{ block.settings[t_key] }}</h3>
+            {%- if block.settings[b_key] != blank -%}
+              <p class="fe-usp__text">{{ block.settings[b_key] }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- elsif request.design_mode -%}
+  <p class="fe-muted" {{ block.shopify_attributes }}>Add item titles to show the icons with text columns.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fe-usp { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .fe-usp__item { display: flex; align-items: flex-start; gap: 16px; }
+  .fe-usp__icon {
+    flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--color-background, #fff); color: var(--fe-ink, #111);
+    box-shadow: 0 0 0 1px var(--fe-border, #e2e2e2);
+  }
+  .fe-usp__title {
+    margin: 2px 0 4px; font-family: var(--font-heading--family); font-weight: 700;
+    font-size: 0.9375rem; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .fe-usp__text { margin: 0; color: var(--fe-muted, #5b6366); font-size: 0.9375rem; line-height: 1.5; }
+  @media (min-width: 600px) {
+    .fe-usp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  }
+  @media (min-width: 990px) {
+    .fe-usp { grid-template-columns: repeat(var(--fe-usp-cols, 4), minmax(0, 1fr)); gap: 0; }
+    .fe-usp__item { padding-inline: 32px; border-left: 1px solid var(--fe-border, #e2e2e2); }
+    .fe-usp__item:first-child { padding-inline-start: 0; border-left: 0; }
+    .fe-usp__item:last-child { padding-inline-end: 0; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE icons with text",
+  "tag": null,
+  "settings": [
+    { "type": "header", "content": "Column 1" },
+    { "type": "select", "id": "icon_1", "label": "Icon", "default": "clock", "options": [
+      { "value": "shipping", "label": "Delivery truck" }, { "value": "clock", "label": "Clock" }, { "value": "exchange", "label": "Exchange arrows" },
+      { "value": "heart", "label": "Heart" }, { "value": "quality", "label": "Shield tick" }, { "value": "location", "label": "Location pin" },
+      { "value": "community", "label": "People" }, { "value": "trophy", "label": "Trophy" }, { "value": "star", "label": "Star" } ] },
+    { "type": "text", "id": "title_1", "label": "Title" },
+    { "type": "textarea", "id": "text_1", "label": "Text" },
+    { "type": "header", "content": "Column 2" },
+    { "type": "select", "id": "icon_2", "label": "Icon", "default": "shipping", "options": [
+      { "value": "shipping", "label": "Delivery truck" }, { "value": "clock", "label": "Clock" }, { "value": "exchange", "label": "Exchange arrows" },
+      { "value": "heart", "label": "Heart" }, { "value": "quality", "label": "Shield tick" }, { "value": "location", "label": "Location pin" },
+      { "value": "community", "label": "People" }, { "value": "trophy", "label": "Trophy" }, { "value": "star", "label": "Star" } ] },
+    { "type": "text", "id": "title_2", "label": "Title" },
+    { "type": "textarea", "id": "text_2", "label": "Text" },
+    { "type": "header", "content": "Column 3" },
+    { "type": "select", "id": "icon_3", "label": "Icon", "default": "exchange", "options": [
+      { "value": "shipping", "label": "Delivery truck" }, { "value": "clock", "label": "Clock" }, { "value": "exchange", "label": "Exchange arrows" },
+      { "value": "heart", "label": "Heart" }, { "value": "quality", "label": "Shield tick" }, { "value": "location", "label": "Location pin" },
+      { "value": "community", "label": "People" }, { "value": "trophy", "label": "Trophy" }, { "value": "star", "label": "Star" } ] },
+    { "type": "text", "id": "title_3", "label": "Title" },
+    { "type": "textarea", "id": "text_3", "label": "Text" },
+    { "type": "header", "content": "Column 4" },
+    { "type": "select", "id": "icon_4", "label": "Icon", "default": "heart", "options": [
+      { "value": "shipping", "label": "Delivery truck" }, { "value": "clock", "label": "Clock" }, { "value": "exchange", "label": "Exchange arrows" },
+      { "value": "heart", "label": "Heart" }, { "value": "quality", "label": "Shield tick" }, { "value": "location", "label": "Location pin" },
+      { "value": "community", "label": "People" }, { "value": "trophy", "label": "Trophy" }, { "value": "star", "label": "Star" } ] },
+    { "type": "text", "id": "title_4", "label": "Title" },
+    { "type": "textarea", "id": "text_4", "label": "Text" }
+  ],
+  "presets": [{ "name": "FE icons with text" }]
+}
+{% endschema %}

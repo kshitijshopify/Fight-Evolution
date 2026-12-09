@@ -112,6 +112,37 @@
         "fe_group_6"
       ]
     },
+    "fe_usp": {
+      "type": "section",
+      "settings": {
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      },
+      "blocks": {
+        "fe_usp_7": {
+          "type": "fe-usp-columns",
+          "settings": {
+            "icon_1": "clock",
+            "title_1": "Made to order",
+            "text_1": "Printed and embroidered to order, dispatched in 2-7 business days.",
+            "icon_2": "shipping",
+            "title_2": "Free shipping over $100",
+            "text_2": "Flat AUD $10 Australian shipping on smaller orders.",
+            "icon_3": "exchange",
+            "title_3": "14-day size exchanges",
+            "text_3": "Wrong size? Swap unworn items within 14 days.",
+            "icon_4": "heart",
+            "title_4": "Backing combat sports",
+            "text_4": "Partner merch helps fighters, gyms and promotions grow."
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "fe_usp_7"
+      ]
+    },
     "fe_new_arrivals": {
       "type": "product-list",
       "blocks": {
@@ -324,7 +355,7 @@
         "padding-block-end": 72
       },
       "blocks": {
-        "fe_partners_7": {
+        "fe_partners_8": {
           "type": "fe-partner-cards",
           "settings": {
             "columns": 2,
@@ -335,7 +366,7 @@
         }
       },
       "block_order": [
-        "fe_partners_7"
+        "fe_partners_8"
       ]
     },
     "fe_promo": {
@@ -366,7 +397,7 @@
             "gap": 20
           },
           "blocks": {
-            "fe_text_8": {
+            "fe_text_9": {
               "type": "text",
               "settings": {
                 "text": "<p>New</p>",
@@ -376,7 +407,7 @@
               },
               "blocks": {}
             },
-            "fe_text_9": {
+            "fe_text_10": {
               "type": "text",
               "settings": {
                 "text": "<h2>The first partner gym collections are live.</h2>",
@@ -385,7 +416,7 @@
               },
               "blocks": {}
             },
-            "fe_text_10": {
+            "fe_text_11": {
               "type": "text",
               "settings": {
                 "text": "<p>Rep your gym with official merchandise - made to order and shipped Australia-wide.</p>",
@@ -394,7 +425,7 @@
               },
               "blocks": {}
             },
-            "fe_button_11": {
+            "fe_button_12": {
               "type": "button",
               "settings": {
                 "label": "Shop partner collections",
@@ -409,10 +440,10 @@
           },
           "static": true,
           "block_order": [
-            "fe_text_8",
             "fe_text_9",
             "fe_text_10",
-            "fe_button_11"
+            "fe_text_11",
+            "fe_button_12"
           ]
         }
       }
@@ -439,7 +470,7 @@
         "padding-block-end": 72
       },
       "blocks": {
-        "fe_group_13": {
+        "fe_group_14": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -447,7 +478,7 @@
             "width": "fill"
           },
           "blocks": {
-            "fe_text_12": {
+            "fe_text_13": {
               "type": "text",
               "settings": {
                 "text": "<h2>Shop by Category</h2>",
@@ -458,7 +489,7 @@
             }
           },
           "block_order": [
-            "fe_text_12"
+            "fe_text_13"
           ]
         },
         "static-collection-card": {
@@ -476,7 +507,7 @@
               "blocks": {},
               "static": true
             },
-            "fe_ctitle_14": {
+            "fe_ctitle_15": {
               "type": "collection-title",
               "settings": {
                 "type_preset": "h5"
@@ -486,12 +517,12 @@
           },
           "static": true,
           "block_order": [
-            "fe_ctitle_14"
+            "fe_ctitle_15"
           ]
         }
       },
       "block_order": [
-        "fe_group_13"
+        "fe_group_14"
       ]
     },
     "fe_about": {
@@ -522,7 +553,7 @@
             "gap": 20
           },
           "blocks": {
-            "fe_text_15": {
+            "fe_text_16": {
               "type": "text",
               "settings": {
                 "text": "<p>About Fight Evolution</p>",
@@ -531,7 +562,7 @@
               },
               "blocks": {}
             },
-            "fe_text_16": {
+            "fe_text_17": {
               "type": "text",
               "settings": {
                 "text": "<h2>Built for the Fight World.</h2>",
@@ -540,7 +571,7 @@
               },
               "blocks": {}
             },
-            "fe_text_17": {
+            "fe_text_18": {
               "type": "text",
               "settings": {
                 "text": "<p>Fight Evolution is a clothing and merchandise brand with a wider purpose: to create opportunities, increase visibility and contribute to the growth of combat sports.</p><p>Through our own clothing and merchandise partnerships, we help fighters, gyms and promotions develop their brands, connect with supporters and generate additional income.</p>",
@@ -549,7 +580,7 @@
               },
               "blocks": {}
             },
-            "fe_button_18": {
+            "fe_button_19": {
               "type": "button",
               "settings": {
                 "label": "Read our story",
@@ -561,10 +592,10 @@
           },
           "static": true,
           "block_order": [
-            "fe_text_15",
             "fe_text_16",
             "fe_text_17",
-            "fe_button_18"
+            "fe_text_18",
+            "fe_button_19"
           ]
         }
       }
@@ -580,7 +611,7 @@
         "padding-block-end": 88
       },
       "blocks": {
-        "fe_group_23": {
+        "fe_group_24": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -590,7 +621,7 @@
             "width_mobile": "fill"
           },
           "blocks": {
-            "fe_text_19": {
+            "fe_text_20": {
               "type": "text",
               "settings": {
                 "text": "<p>For fighters, gyms and promotions</p>",
@@ -600,7 +631,7 @@
               },
               "blocks": {}
             },
-            "fe_text_20": {
+            "fe_text_21": {
               "type": "text",
               "settings": {
                 "text": "<h2>Create your own collection.</h2>",
@@ -610,7 +641,7 @@
               },
               "blocks": {}
             },
-            "fe_text_21": {
+            "fe_text_22": {
               "type": "text",
               "settings": {
                 "text": "<p>We help set up your merchandise collection and handle production, checkout and fulfilment. You promote it to your supporters and earn commission on eligible sales.</p>",
@@ -621,7 +652,7 @@
               },
               "blocks": {}
             },
-            "fe_button_22": {
+            "fe_button_23": {
               "type": "button",
               "settings": {
                 "label": "Create Your Collection",
@@ -635,13 +666,13 @@
             }
           },
           "block_order": [
-            "fe_text_19",
             "fe_text_20",
             "fe_text_21",
-            "fe_button_22"
+            "fe_text_22",
+            "fe_button_23"
           ]
         },
-        "fe_cyclist_24": {
+        "fe_cyclist_25": {
           "type": "fe-numbered-list",
           "settings": {
             "title_1": "A dedicated profile and collection",
@@ -657,8 +688,8 @@
         }
       },
       "block_order": [
-        "fe_group_23",
-        "fe_cyclist_24"
+        "fe_group_24",
+        "fe_cyclist_25"
       ]
     },
     "fe_events": {
@@ -668,7 +699,7 @@
         "padding-block-end": 72
       },
       "blocks": {
-        "fe_events_25": {
+        "fe_events_26": {
           "type": "fe-events-list",
           "settings": {
             "limit": 3,
@@ -680,13 +711,14 @@
         }
       },
       "block_order": [
-        "fe_events_25"
+        "fe_events_26"
       ],
       "disabled": true
     }
   },
   "order": [
     "fe_hero",
+    "fe_usp",
     "fe_new_arrivals",
     "fe_partners",
     "fe_promo",
