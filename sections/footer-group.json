@@ -86,10 +86,10 @@
             "horizontal_alignment": "space-between",
             "vertical_alignment": "center",
             "gap": 32,
-            "width": "custom",
+            "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
-            "padding-block-end": 32
+            "padding-block-start": 32
           },
           "blocks": {
             "fe_news_copy": {
@@ -149,20 +149,14 @@
             "fe_news_copy",
             "fe_news_form"
           ]
-        },
-        "fe_footer_divider": {
-          "type": "_divider",
-          "settings": {},
-          "blocks": {}
         }
       },
       "block_order": [
-        "fe_newsletter",
-        "fe_footer_divider",
         "fe_brand",
         "fe_menu_shop",
         "fe_menu_partners",
-        "fe_menu_help"
+        "fe_menu_help",
+        "fe_newsletter"
       ],
       "name": "t:names.footer",
       "settings": {

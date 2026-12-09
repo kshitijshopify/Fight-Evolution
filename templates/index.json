@@ -586,7 +586,9 @@
           "settings": {
             "content_direction": "column",
             "gap": 16,
-            "width": "fill"
+            "width": "custom",
+            "custom_width": 38,
+            "width_mobile": "fill"
           },
           "blocks": {
             "fe_text_19": {

@@ -84,3 +84,11 @@
 
 /* Partner cards sitting on a surface band (homepage) use the page tone for contrast */
 .fe-partner-cards .fe-partner-card { background: var(--fe-page); }
+
+/* Footer: the newsletter is the 5th block, which Horizon spans across the full row.
+   Give it a divider so it reads as its own band under the menus. */
+.footer-content--isolated-grid-item-desktop > :last-child,
+.footer-content--isolated-grid-item-tablet > :last-child { border-top: 1px solid var(--fe-border); }
+
+/* Colour swatches: keep dark swatches visible on the dark background */
+.swatch { box-shadow: 0 0 0 1px rgba(244, 245, 245, 0.28); }
