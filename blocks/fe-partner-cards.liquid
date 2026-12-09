@@ -1,0 +1,72 @@
+{%- liquid
+  assign partners = block.settings.partners
+-%}
+{%- if partners != blank or request.design_mode -%}
+  <div class="fe-partner-cards" {{ block.shopify_attributes }}>
+    {%- if block.settings.heading != blank or block.settings.link_label != blank -%}
+      <div class="fe-partner-cards__header">
+        <div>
+          {%- if block.settings.heading != blank -%}<h2 class="h2">{{ block.settings.heading }}</h2>{%- endif -%}
+          {%- if block.settings.subheading != blank -%}<p class="fe-muted">{{ block.settings.subheading }}</p>{%- endif -%}
+        </div>
+        {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+          <a class="fe-link" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if partners != blank -%}
+      <div class="fe-partner-cards__track" style="--fe-cols: {{ block.settings.columns }};">
+        {%- for partner in partners -%}
+          <div class="fe-partner-cards__item">
+            {%- render 'fe-partner-card', partner: partner, size: 'large' -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="fe-muted">Pick partners in this block's settings to show them here.</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .fe-partner-cards { display: flex; flex-direction: column; gap: 32px; width: 100%; }
+  .fe-partner-cards__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .fe-partner-cards__header h2, .fe-partner-cards__header p { margin: 0; }
+  .fe-partner-cards__header p { margin-top: 8px; }
+  .fe-partner-cards__track { display: grid; grid-template-columns: repeat(var(--fe-cols, 2), minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 749px) {
+    .fe-partner-cards__track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px;
+      margin-inline: calc(-1 * var(--page-margin, 16px)); padding-inline: var(--page-margin, 16px);
+      scrollbar-width: none;
+    }
+    .fe-partner-cards__item { flex: 0 0 85%; scroll-snap-align: start; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE partner cards",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore Partners" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Official merchandise for the fighters, gyms and promotions we work with." },
+    {
+      "type": "metaobject_list",
+      "id": "partners",
+      "label": "Partners",
+      "metaobject_type": "partner",
+      "limit": 4,
+      "info": "Pick 2-4 partners. Only picked partners are shown - no empty cards."
+    },
+    {
+      "type": "range", "id": "columns", "label": "Columns on desktop",
+      "min": 2, "max": 4, "step": 1, "default": 2
+    },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all partners" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "FE partner cards" }]
+}
+{% endschema %}

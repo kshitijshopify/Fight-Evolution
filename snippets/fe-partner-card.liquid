@@ -1,0 +1,59 @@
+{%- doc -%}
+  Fight Evolution partner card. Shared by fe-partner-cards, fe-partner-directory
+  and fe-partner-affiliations.
+
+  @param {object} partner - A `partner` metaobject
+  @param {string} [size] - 'large' (banner + body) or 'compact' (logo row only)
+  @param {string} [loading] - image loading attribute, defaults to lazy
+{%- enddoc -%}
+{%- liquid
+  assign size = size | default: 'large'
+  assign loading = loading | default: 'lazy'
+  assign p_name = partner.name.value
+  assign p_type = partner.partner_type.value
+  assign p_location = partner.location.value
+  assign p_disciplines = partner.disciplines.value | join: ' · '
+  assign p_logo = partner.logo.value
+  assign p_banner = partner.banner_desktop.value
+-%}
+{%- if p_name != blank -%}
+  <a
+    href="{{ partner.system.url }}"
+    class="fe-partner-card fe-partner-card--{{ size }}"
+    data-fe-type="{{ p_type | downcase | handleize }}"
+    data-fe-name="{{ p_name | downcase | escape }}"
+  >
+    {%- if size == 'large' -%}
+      <div class="fe-partner-card__banner">
+        {%- if p_banner != blank -%}
+          {{ p_banner | image_url: width: 1000 | image_tag: loading: loading, widths: '400, 600, 800, 1000', sizes: '(min-width: 990px) 45vw, 90vw', alt: p_name }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'fe-placeholder' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="fe-partner-card__body">
+      <div class="fe-partner-card__logo">
+        {%- if p_logo != blank -%}
+          {{ p_logo | image_url: width: 160 | image_tag: loading: loading, alt: '' }}
+        {%- else -%}
+          <span aria-hidden="true">{{ p_name | slice: 0 }}</span>
+        {%- endif -%}
+      </div>
+      <div class="fe-partner-card__text">
+        {%- if p_type != blank -%}<span class="fe-label">{{ p_type }}</span>{%- endif -%}
+        <span class="fe-partner-card__name h4">{{ p_name }}</span>
+        {%- if p_location != blank or p_disciplines != blank -%}
+          <span class="fe-partner-card__meta fe-muted">
+            {{- p_location -}}
+            {%- if p_location != blank and p_disciplines != blank %} · {% endif -%}
+            {{- p_disciplines -}}
+          </span>
+        {%- endif -%}
+      </div>
+      {%- if size == 'large' -%}
+        <span class="fe-partner-card__cta" aria-hidden="true">View profile →</span>
+      {%- endif -%}
+    </div>
+  </a>
+{%- endif -%}

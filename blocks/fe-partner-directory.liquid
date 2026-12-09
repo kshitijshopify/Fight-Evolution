@@ -1,0 +1,76 @@
+{%- liquid
+  assign all_partners = shop.metaobjects.partner.values
+  assign fighters = 0
+  assign gyms = 0
+  assign promotions = 0
+  for p in all_partners
+    case p.partner_type.value
+      when 'Fighter'
+        assign fighters = fighters | plus: 1
+      when 'Gym'
+        assign gyms = gyms | plus: 1
+      when 'Promotion'
+        assign promotions = promotions | plus: 1
+    endcase
+  endfor
+-%}
+<fe-partner-directory class="fe-directory" {{ block.shopify_attributes }}>
+  <div class="fe-directory__controls">
+    <div class="fe-directory__tabs" role="group" aria-label="Filter partners by type">
+      <button type="button" class="fe-directory__tab" data-fe-filter="all" aria-pressed="true">All</button>
+      {%- if fighters > 0 -%}<button type="button" class="fe-directory__tab" data-fe-filter="fighter" aria-pressed="false">Fighters</button>{%- endif -%}
+      {%- if gyms > 0 -%}<button type="button" class="fe-directory__tab" data-fe-filter="gym" aria-pressed="false">Gyms</button>{%- endif -%}
+      {%- if promotions > 0 -%}<button type="button" class="fe-directory__tab" data-fe-filter="promotion" aria-pressed="false">Promotions</button>{%- endif -%}
+    </div>
+    {%- if block.settings.show_search -%}
+      <label class="fe-directory__search">
+        <span class="visually-hidden">Search partners</span>
+        <input type="search" placeholder="Search partners" autocomplete="off" data-fe-search>
+      </label>
+    {%- endif -%}
+  </div>
+
+  {%- if all_partners.size > 0 -%}
+    <div class="fe-directory__grid">
+      {%- for partner in all_partners -%}
+        <div class="fe-directory__item" data-fe-item>
+          {%- render 'fe-partner-card', partner: partner, size: 'large' -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <p class="fe-directory__empty fe-muted" data-fe-empty hidden>No partners match that search.</p>
+  {%- else -%}
+    <p class="fe-muted">Partners will appear here once they're added in Admin → Content → Metaobjects → Partner.</p>
+  {%- endif -%}
+</fe-partner-directory>
+
+<script src="{{ 'fe-partner-directory.js' | asset_url }}" defer></script>
+
+{% stylesheet %}
+  .fe-directory { display: flex; flex-direction: column; gap: 32px; width: 100%; }
+  .fe-directory__controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .fe-directory__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fe-directory__tab {
+    min-height: 44px; padding: 0 18px; border: 1px solid var(--fe-border); background: #fff;
+    font: inherit; font-weight: 500; cursor: pointer; color: inherit;
+  }
+  .fe-directory__tab[aria-pressed='true'] { background: var(--color-foreground, #111213); border-color: var(--color-foreground, #111213); color: #fff; }
+  .fe-directory__search input {
+    min-height: 44px; width: min(320px, 100%); padding: 0 14px; border: 1px solid var(--fe-border);
+    background: #fff; font: inherit;
+  }
+  .fe-directory__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .fe-directory__item[hidden] { display: none; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE partner directory",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "paragraph", "content": "Lists every Partner entry. Type tabs only appear when that type has partners. Link to a tab with ?type=fighter, ?type=gym or ?type=promotion." }
+  ],
+  "presets": [{ "name": "FE partner directory" }]
+}
+{% endschema %}

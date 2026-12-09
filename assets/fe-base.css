@@ -7,6 +7,7 @@
   --fe-accent: #538ea0;      /* logo teal - accents on dark, labels, focus */
   --fe-accent-deep: #3b7080; /* buttons with white text, link hover on light (5.5:1) */
   --fe-muted: #5b6366;       /* secondary text (5.6:1 on background) */
+  --fe-border: #dce1e2;      /* matches palette color2 */
 }
 
 /* Eyebrow / label, e.g. partner type */
@@ -34,3 +35,45 @@
   border-color: var(--fe-accent-deep);
   color: #fff;
 }
+
+/* ---------- Partner card (snippets/fe-partner-card.liquid) ---------- */
+.fe-partner-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--fe-border);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+.fe-partner-card:hover { border-color: var(--fe-accent-deep); }
+.fe-partner-card:focus-visible { outline: 2px solid var(--fe-accent-deep); outline-offset: 2px; }
+.fe-partner-card__banner { aspect-ratio: 16 / 7; overflow: hidden; background: #e6eaeb; }
+.fe-partner-card__banner img,
+.fe-partner-card__banner svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fe-partner-card__body { display: flex; align-items: center; gap: 16px; padding: 20px; flex: 1; }
+.fe-partner-card--compact .fe-partner-card__body { padding: 12px; }
+.fe-partner-card__logo {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; background: #e6eaeb;
+  font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem;
+}
+.fe-partner-card--compact .fe-partner-card__logo { width: 44px; height: 44px; font-size: 1rem; }
+.fe-partner-card__logo img { width: 100%; height: 100%; object-fit: cover; }
+.fe-partner-card__text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.fe-partner-card__name { margin: 0; }
+.fe-partner-card--compact .fe-partner-card__name { font-size: 1rem; }
+.fe-partner-card__meta { font-size: 0.875rem; }
+.fe-partner-card__cta { font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+@media (max-width: 749px) { .fe-partner-card__cta { display: none; } }
+
+.fe-placeholder { width: 100%; height: 100%; fill: #b9c2c5; background: #e6eaeb; }
+
+.fe-link {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fe-link:hover { color: var(--fe-accent-deep); }

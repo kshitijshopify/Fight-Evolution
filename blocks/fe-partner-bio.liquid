@@ -1,0 +1,28 @@
+{%- liquid
+  assign partner = block.settings.partner | default: closest.metaobject | default: metaobject
+-%}
+{%- if partner.bio.value != blank -%}
+  <div class="fe-partner-bio" {{ block.shopify_attributes }}>
+    <h2 class="h3">{{ block.settings.heading_prefix }} {{ partner.name.value }}</h2>
+    <div class="rte fe-partner-bio__body">{{ partner.bio | metafield_tag }}</div>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="fe-muted" {{ block.shopify_attributes }}>Partner bio: shows the partner's Bio field. Hidden when empty.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fe-partner-bio { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 72ch; }
+  .fe-partner-bio h2 { margin: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE partner bio",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading_prefix", "label": "Heading prefix", "default": "About" },
+    { "type": "metaobject", "id": "partner", "label": "Partner (preview only)", "metaobject_type": "partner" }
+  ],
+  "presets": [{ "name": "FE partner bio" }]
+}
+{% endschema %}
