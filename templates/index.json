@@ -359,7 +359,11 @@
         },
         "content": {
           "type": "_content-without-appearance",
-          "settings": {},
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 20
+          },
           "blocks": {
             "fe_text_8": {
               "type": "text",
@@ -459,11 +463,16 @@
         },
         "static-collection-card": {
           "type": "_collection-card",
-          "settings": {},
+          "settings": {
+            "placement": "below_image",
+            "collection_card_gap": 12
+          },
           "blocks": {
             "collection-card-image": {
               "type": "_collection-card-image",
-              "settings": {},
+              "settings": {
+                "image_ratio": "portrait"
+              },
               "blocks": {},
               "static": true
             },
@@ -711,7 +720,11 @@
         },
         "content": {
           "type": "_content-without-appearance",
-          "settings": {},
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 20
+          },
           "blocks": {
             "fe_text_15": {
               "type": "text",
@@ -841,7 +854,7 @@
             "fe_text_24": {
               "type": "text",
               "settings": {
-                "text": "<h3>A dedicated profile and collection</h3><p>Your own page on Fight Evolution, with your merchandise front and centre.</p>",
+                "text": "<h4>A dedicated profile and collection</h4><p>Your own page on Fight Evolution, with your merchandise front and centre.</p>",
                 "width": "100%",
                 "type_preset": "rte",
                 "text_color": "#FFFFFF"
@@ -851,7 +864,7 @@
             "fe_text_25": {
               "type": "text",
               "settings": {
-                "text": "<h3>No stock or fulfilment burden</h3><p>We handle production, checkout, shipping and customer service.</p>",
+                "text": "<h4>No stock or fulfilment burden</h4><p>We handle production, checkout, shipping and customer service.</p>",
                 "width": "100%",
                 "type_preset": "rte",
                 "text_color": "#FFFFFF"
@@ -861,7 +874,7 @@
             "fe_text_26": {
               "type": "text",
               "settings": {
-                "text": "<h3>Potential additional income</h3><p>Earn commission on eligible sales of your collection.</p>",
+                "text": "<h4>Potential additional income</h4><p>Earn commission on eligible sales of your collection.</p>",
                 "width": "100%",
                 "type_preset": "rte",
                 "text_color": "#FFFFFF"
@@ -871,7 +884,7 @@
             "fe_text_27": {
               "type": "text",
               "settings": {
-                "text": "<h3>Direct links and QR codes</h3><p>A shareable link for socials, your gym wall or fight night.</p>",
+                "text": "<h4>Direct links and QR codes</h4><p>A shareable link for socials, your gym wall or fight night.</p>",
                 "width": "100%",
                 "type_preset": "rte",
                 "text_color": "#FFFFFF"

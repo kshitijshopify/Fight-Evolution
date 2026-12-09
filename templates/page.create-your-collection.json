@@ -280,7 +280,7 @@
             "fe_text_72": {
               "type": "text",
               "settings": {
-                "text": "<h3>Potential additional income</h3><p>Commission on eligible sales of your collection.</p>",
+                "text": "<h4>Potential additional income</h4><p>Commission on eligible sales of your collection.</p>",
                 "width": "100%",
                 "type_preset": "rte"
               },
@@ -289,7 +289,7 @@
             "fe_text_73": {
               "type": "text",
               "settings": {
-                "text": "<h3>Direct links and QR codes</h3><p>Easy to share online, at your gym or on fight night.</p>",
+                "text": "<h4>Direct links and QR codes</h4><p>Easy to share online, at your gym or on fight night.</p>",
                 "width": "100%",
                 "type_preset": "rte"
               },

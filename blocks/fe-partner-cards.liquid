@@ -1,5 +1,9 @@
 {%- liquid
+  # Falls back to the newest partner entries when none are picked, so the block is never empty.
   assign partners = block.settings.partners
+  if partners == blank
+    assign partners = shop.metaobjects.partner.values
+  endif
 -%}
 {%- if partners != blank or request.design_mode -%}
   <div class="fe-partner-cards" {{ block.shopify_attributes }}>
@@ -17,7 +21,7 @@
 
     {%- if partners != blank -%}
       <div class="fe-partner-cards__track" style="--fe-cols: {{ block.settings.columns }};">
-        {%- for partner in partners -%}
+        {%- for partner in partners limit: 4 -%}
           <div class="fe-partner-cards__item">
             {%- render 'fe-partner-card', partner: partner, size: 'large' -%}
           </div>
