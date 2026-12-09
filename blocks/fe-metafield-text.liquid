@@ -4,6 +4,8 @@
 -%}
 {%- if field != blank and field.value != blank -%}
   <div class="rte fe-metafield-text" {{ block.shopify_attributes }}>{{ field | metafield_tag }}</div>
+{%- elsif block.settings.fallback != blank -%}
+  <div class="rte fe-metafield-text fe-muted" {{ block.shopify_attributes }}>{{ block.settings.fallback }}</div>
 {%- elsif request.design_mode -%}
   <p class="fe-muted" {{ block.shopify_attributes }}>Shows the product's custom.{{ block.settings.key }} metafield. Empty for this product.</p>
 {%- endif -%}
@@ -19,6 +21,12 @@
       "label": "Metafield key (custom namespace)",
       "default": "fit",
       "info": "e.g. fit or print_details"
+    },
+    {
+      "type": "richtext",
+      "id": "fallback",
+      "label": "Fallback text",
+      "info": "Shown when the product has no value for this metafield."
     }
   ],
   "presets": [{ "name": "FE product detail text" }]

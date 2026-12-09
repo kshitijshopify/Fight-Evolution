@@ -303,7 +303,8 @@
                     "fe_mf_30": {
                       "type": "fe-metafield-text",
                       "settings": {
-                        "key": "fit"
+                        "key": "fit",
+                        "fallback": "<p>See Garment &amp; measurements for exact sizing. Between sizes? Email nadav@fightevolution.com.au and we will help.</p>"
                       },
                       "blocks": {}
                     }
@@ -339,7 +340,8 @@
                     "fe_mf_34": {
                       "type": "fe-metafield-text",
                       "settings": {
-                        "key": "print_details"
+                        "key": "print_details",
+                        "fallback": "<p>Print and embroidery placement is shown in the product photos and description.</p>"
                       },
                       "blocks": {}
                     }
