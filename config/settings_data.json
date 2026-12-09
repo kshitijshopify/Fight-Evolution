@@ -1,5 +1,6 @@
 {
   "current": {
+    "logo": "shopify://shop_images/FE_Black_and_Blue_w_writing.png",
     "logo_height": 36,
     "logo_height_mobile": 28,
     "page_background_color": "{{ settings.color_palette.background }}",
