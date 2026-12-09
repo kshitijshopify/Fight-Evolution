@@ -4,7 +4,7 @@
   assign partner = current.metafields.custom.partner.value
   assign on_partner_page = false
   if partner == blank
-    assign page_partner = closest.metaobject | default: metaobject
+    assign page_partner = metaobject
     if page_partner.partner_type != blank
       assign partner = page_partner
       assign on_partner_page = true

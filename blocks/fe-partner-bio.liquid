@@ -1,5 +1,9 @@
 {%- liquid
-  assign partner = block.settings.partner | default: closest.metaobject | default: metaobject
+  # On metaobject templates `closest.metaobject` can be a non-blank empty drop, so prefer the `metaobject` global.
+  assign partner = block.settings.partner
+  if partner == blank
+    assign partner = metaobject
+  endif
 -%}
 {%- if partner.bio.value != blank -%}
   <div class="fe-partner-bio" {{ block.shopify_attributes }}>
