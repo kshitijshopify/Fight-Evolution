@@ -1,39 +1,45 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "fe_hero": {
       "type": "hero",
+      "settings": {
+        "media_type_1": "image",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "large",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": true,
+        "overlay_color": "#0F111299",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 100,
+        "padding-block-end": 80,
+        "image_1": "shopify://shop_images/fe-hero-fighter.jpg"
+      },
       "blocks": {
         "fe_text_1": {
           "type": "text",
           "settings": {
             "text": "<p>Fight Evolution Clothing</p>",
             "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
             "type_preset": "h6",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "#ffffff",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "text_color": "#FFFFFF"
           },
           "blocks": {}
         },
@@ -42,23 +48,9 @@
           "settings": {
             "text": "<h1>BUILT FOR THE FIGHT WORLD.</h1>",
             "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
             "type_preset": "h1",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "#ffffff",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "text_color": "#FFFFFF",
+            "max_width": "normal"
           },
           "blocks": {}
         },
@@ -67,23 +59,9 @@
           "settings": {
             "text": "<p>Premium clothing and merchandise for fighters, gyms, promotions and the people who back them.</p>",
             "width": "100%",
-            "max_width": "narrow",
-            "alignment": "left",
             "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "#ffffff",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "text_color": "#FFFFFF",
+            "max_width": "narrow"
           },
           "blocks": {}
         },
@@ -91,39 +69,9 @@
           "type": "group",
           "settings": {
             "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "vertical_on_mobile": false
           },
           "blocks": {
             "fe_button_4": {
@@ -131,16 +79,10 @@
               "settings": {
                 "label": "Shop Fight Evolution",
                 "link": "/collections/fight-evolution",
-                "open_in_new_tab": false,
                 "style_class": "button-custom",
-                "custom_button_background": "#ffffff",
+                "custom_button_background": "#FFFFFF",
                 "custom_button_text": "#111213",
-                "custom_button_border": "#ffffff",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "custom_button_border": "#FFFFFF"
               },
               "blocks": {}
             },
@@ -149,16 +91,10 @@
               "settings": {
                 "label": "Explore Partners",
                 "link": "/pages/partners",
-                "open_in_new_tab": false,
                 "style_class": "button-custom",
                 "custom_button_background": "rgba(0,0,0,0)",
-                "custom_button_text": "#ffffff",
-                "custom_button_border": "#ffffff",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "custom_button_text": "#FFFFFF",
+                "custom_button_border": "#FFFFFF"
               },
               "blocks": {}
             }
@@ -174,38 +110,7 @@
         "fe_text_2",
         "fe_text_3",
         "fe_group_6"
-      ],
-      "settings": {
-        "media_type_1": "image",
-        "image_1": "shopify://shop_images/fe-hero-fighter.jpg",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 16,
-        "section_width": "page-width",
-        "section_height": "large",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#0f111299",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 80
-      }
+      ]
     },
     "fe_new_arrivals": {
       "type": "product-list",
@@ -230,13 +135,11 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
-            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
-            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -254,12 +157,10 @@
                 "alignment": "left",
                 "type_preset": "h2",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -277,10 +178,6 @@
                 "label": "Shop all",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
                 "width": "fit-content",
                 "custom_width": 100,
                 "width_mobile": "fit-content",
@@ -300,11 +197,9 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
-            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
-            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -320,35 +215,8 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "fe_card_partner": {
-              "type": "text",
-              "name": "Partner / brand label",
-              "settings": {
-                "text": "<p>{{ closest.product.vendor }}</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h6",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 8,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -369,7 +237,6 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -395,7 +262,6 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
-                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -403,19 +269,22 @@
               },
               "blocks": {}
             },
+            "fe_card_partner": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "width": "100%",
+                "type_preset": "h6",
+                "padding-block-start": 8
+              },
+              "blocks": {},
+              "name": "Partner / brand label"
+            },
             "fe_card_swatches": {
               "type": "swatches",
-              "name": "Colour swatches",
-              "settings": {
-                "product_swatches_alignment": "flex-start",
-                "product_swatches_alignment_mobile": "flex-start",
-                "hide_padding": false,
-                "product_swatches_padding_top": 4,
-                "product_swatches_padding_bottom": 0,
-                "product_swatches_padding_left": 0,
-                "product_swatches_padding_right": 0
-              },
-              "blocks": {}
+              "settings": {},
+              "blocks": {},
+              "name": "Colour swatches"
             }
           },
           "block_order": [
@@ -449,73 +318,48 @@
     },
     "fe_partners": {
       "type": "section",
+      "settings": {
+        "background_color": "#111111",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
       "blocks": {
         "fe_partners_7": {
           "type": "fe-partner-cards",
           "settings": {
-            "dark_cards": true,
-            "heading": "Explore Partners",
-            "subheading": "Official merchandise for the fighters, gyms and promotions we work with.",
-            "partners": [],
             "columns": 2,
-            "link_label": "View all partners",
-            "link": "/pages/partners"
+            "link": "/pages/partners",
+            "dark_cards": true
           },
           "blocks": {}
         }
       },
       "block_order": [
         "fe_partners_7"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "#111111",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      }
+      ]
     },
     "fe_promo": {
       "type": "media-with-content",
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
-          "static": true,
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/fe-promo-gym-sparring.jpg",
-            "link": "",
-            "video_loop": true,
-            "video_autoplay": false,
-            "image_position": "cover",
-            "video_position": "cover"
+            "image": "shopify://shop_images/fe-promo-gym-sparring.jpg"
           },
-          "blocks": {}
+          "blocks": {},
+          "static": true
         },
         "content": {
           "type": "_content-without-appearance",
-          "static": true,
           "settings": {
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
@@ -527,23 +371,8 @@
               "settings": {
                 "text": "<p>New</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
                 "type_preset": "h6",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "#3b7080",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "text_color": "#3B7080"
               },
               "blocks": {}
             },
@@ -552,23 +381,7 @@
               "settings": {
                 "text": "<h2>The first partner gym collections are live.</h2>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "h2"
               },
               "blocks": {}
             },
@@ -577,23 +390,7 @@
               "settings": {
                 "text": "<p>Rep your gym with official merchandise - made to order and shipped Australia-wide.</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "rte"
               },
               "blocks": {}
             },
@@ -602,20 +399,15 @@
               "settings": {
                 "label": "Shop partner collections",
                 "link": "/pages/partners",
-                "open_in_new_tab": false,
                 "style_class": "button-custom",
-                "custom_button_background": "#3b7080",
-                "custom_button_text": "#ffffff",
-                "custom_button_border": "#3b7080",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "custom_button_background": "#3B7080",
+                "custom_button_text": "#FFFFFF",
+                "custom_button_border": "#3B7080"
               },
               "blocks": {}
             }
           },
+          "static": true,
           "block_order": [
             "fe_text_8",
             "fe_text_9",
@@ -623,58 +415,36 @@
             "fe_button_11"
           ]
         }
-      },
-      "settings": {
-        "media_position": "right",
-        "media_width": "medium",
-        "media_height": "60svh",
-        "section_width": "full-width",
-        "extend_media": true,
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "padding-block-start": 0,
-        "padding-block-end": 0
       }
     },
     "fe_categories": {
       "type": "collection-list",
+      "settings": {
+        "collection_list": [
+          "hoodies",
+          "t-shirts",
+          "fight-evolution",
+          "supafight"
+        ],
+        "background_color": "{{ settings.color_palette.background }}",
+        "layout_type": "grid",
+        "columns": 4,
+        "mobile_columns": "2",
+        "carousel_on_mobile": true,
+        "columns_gap": 16,
+        "rows_gap": 16,
+        "section_width": "page-width",
+        "gap": 28,
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
       "blocks": {
         "fe_group_13": {
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "width": "fill"
           },
           "blocks": {
             "fe_text_12": {
@@ -682,23 +452,7 @@
               "settings": {
                 "text": "<h2>Shop by Category</h2>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "h2"
               },
               "blocks": {}
             }
@@ -709,62 +463,28 @@
         },
         "static-collection-card": {
           "type": "_collection-card",
-          "static": true,
           "settings": {
             "placement": "below_image",
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "collection_card_gap": 12,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0
+            "collection_card_gap": 12
           },
           "blocks": {
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "settings": {
+                "image_ratio": "portrait"
+              },
+              "blocks": {},
+              "static": true
+            },
             "fe_ctitle_14": {
               "type": "collection-title",
               "settings": {
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h5",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "{{ settings.color_palette.background }}",
-                "text_color": "{{ settings.color_palette.foreground }}",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "collection-card-image": {
-              "type": "_collection-card-image",
-              "static": true,
-              "settings": {
-                "image_ratio": "portrait",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0
+                "type_preset": "h5"
               },
               "blocks": {}
             }
           },
+          "static": true,
           "block_order": [
             "fe_ctitle_14"
           ]
@@ -772,52 +492,30 @@
       },
       "block_order": [
         "fe_group_13"
-      ],
-      "settings": {
-        "collection_list": [
-          "hoodies",
-          "t-shirts",
-          "fight-evolution",
-          "supafight"
-        ],
-        "layout_type": "grid",
-        "carousel_on_mobile": true,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 16,
-        "bento_gap": 8,
-        "rows_gap": 16,
-        "max_collections": 4,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      }
+      ]
     },
     "fe_about": {
       "type": "media-with-content",
+      "settings": {
+        "media_position": "left",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
-          "static": true,
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/fe-about-training.jpg",
-            "link": "",
-            "video_loop": true,
-            "video_autoplay": false,
-            "image_position": "cover",
-            "video_position": "cover"
+            "image": "shopify://shop_images/fe-about-training.jpg"
           },
-          "blocks": {}
+          "blocks": {},
+          "static": true
         },
         "content": {
           "type": "_content-without-appearance",
-          "static": true,
           "settings": {
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
@@ -829,23 +527,7 @@
               "settings": {
                 "text": "<p>About Fight Evolution</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h6",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "h6"
               },
               "blocks": {}
             },
@@ -854,23 +536,7 @@
               "settings": {
                 "text": "<h2>Built for the Fight World.</h2>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "h2"
               },
               "blocks": {}
             },
@@ -879,23 +545,7 @@
               "settings": {
                 "text": "<p>Fight Evolution is a clothing and merchandise brand with a wider purpose: to create opportunities, increase visibility and contribute to the growth of combat sports.</p><p>Through our own clothing and merchandise partnerships, we help fighters, gyms and promotions develop their brands, connect with supporters and generate additional income.</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "rte"
               },
               "blocks": {}
             },
@@ -904,20 +554,12 @@
               "settings": {
                 "label": "Read our story",
                 "link": "/pages/about",
-                "open_in_new_tab": false,
-                "style_class": "button-secondary",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "style_class": "button-secondary"
               },
               "blocks": {}
             }
           },
+          "static": true,
           "block_order": [
             "fe_text_15",
             "fe_text_16",
@@ -925,58 +567,27 @@
             "fe_button_18"
           ]
         }
-      },
-      "settings": {
-        "media_position": "left",
-        "media_width": "medium",
-        "media_height": "60svh",
-        "section_width": "full-width",
-        "extend_media": true,
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "padding-block-start": 0,
-        "padding-block-end": 0
       }
     },
     "fe_cyc": {
       "type": "section",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "gap": 80,
+        "background_color": "#111111",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
       "blocks": {
         "fe_group_23": {
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
             "gap": 16,
             "width": "custom",
             "custom_width": 38,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "width_mobile": "fill"
           },
           "blocks": {
             "fe_text_19": {
@@ -984,23 +595,8 @@
               "settings": {
                 "text": "<p>For fighters, gyms and promotions</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
                 "type_preset": "h6",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "#538ea0",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "text_color": "#538EA0"
               },
               "blocks": {}
             },
@@ -1009,23 +605,8 @@
               "settings": {
                 "text": "<h2>Create your own collection.</h2>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
                 "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "#ffffff",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "text_color": "#FFFFFF"
               },
               "blocks": {}
             },
@@ -1034,23 +615,9 @@
               "settings": {
                 "text": "<p>We help set up your merchandise collection and handle production, checkout and fulfilment. You promote it to your supporters and earn commission on eligible sales.</p>",
                 "width": "100%",
-                "max_width": "narrow",
-                "alignment": "left",
                 "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "#ffffff",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "text_color": "#FFFFFF",
+                "max_width": "narrow"
               },
               "blocks": {}
             },
@@ -1059,16 +626,10 @@
               "settings": {
                 "label": "Create Your Collection",
                 "link": "/pages/create-your-collection",
-                "open_in_new_tab": false,
                 "style_class": "button-custom",
-                "custom_button_background": "#3b7080",
-                "custom_button_text": "#ffffff",
-                "custom_button_border": "#3b7080",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "custom_button_background": "#3B7080",
+                "custom_button_text": "#FFFFFF",
+                "custom_button_border": "#3B7080"
               },
               "blocks": {}
             }
@@ -1090,9 +651,7 @@
             "title_3": "Potential additional income",
             "text_3": "Earn commission on eligible sales of your collection.",
             "title_4": "Direct links and QR codes",
-            "text_4": "A shareable link for socials, your gym wall or fight night.",
-            "title_5": "",
-            "text_5": ""
+            "text_4": "A shareable link for socials, your gym wall or fight night."
           },
           "blocks": {}
         }
@@ -1100,48 +659,22 @@
       "block_order": [
         "fe_group_23",
         "fe_cyclist_24"
-      ],
-      "settings": {
-        "content_direction": "row",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 80,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "#111111",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      }
+      ]
     },
     "fe_events": {
       "type": "section",
+      "settings": {
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
       "blocks": {
         "fe_events_25": {
           "type": "fe-events-list",
           "settings": {
-            "heading": "Upcoming events",
             "limit": 3,
             "show_filters": false,
             "link_label": "View all events",
-            "link": "/pages/events",
-            "empty_text": "No upcoming events right now - check back soon."
+            "link": "/pages/events"
           },
           "blocks": {}
         }
@@ -1149,35 +682,7 @@
       "block_order": [
         "fe_events_25"
       ],
-      "disabled": true,
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      }
+      "disabled": true
     }
   },
   "order": [

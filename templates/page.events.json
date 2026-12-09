@@ -52,7 +52,7 @@
         "padding-block-end": 88
       },
       "blocks": {
-        "fe_events_46": {
+        "fe_events_48": {
           "type": "fe-events-list",
           "settings": {
             "heading": ""
@@ -61,7 +61,7 @@
         }
       },
       "block_order": [
-        "fe_events_46"
+        "fe_events_48"
       ]
     }
   },

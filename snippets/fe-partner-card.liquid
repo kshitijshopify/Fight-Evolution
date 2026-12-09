@@ -26,7 +26,7 @@
     {%- if size == 'large' -%}
       <div class="fe-partner-card__banner">
         {%- if p_banner != blank -%}
-          {{ p_banner | image_url: width: 1000 | image_tag: loading: loading, widths: '400, 600, 800, 1000', sizes: '(min-width: 990px) 45vw, 90vw', alt: p_name }}
+          {{ p_banner | image_url: width: 1000 | image_tag: loading: loading, widths: '400, 600, 800, 1000', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw', alt: p_name }}
         {%- else -%}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'fe-placeholder' }}
         {%- endif -%}
@@ -52,7 +52,7 @@
         {%- endif -%}
       </div>
       {%- if size == 'large' -%}
-        <span class="fe-partner-card__cta" aria-hidden="true">View profile →</span>
+        <span class="fe-partner-card__cta" aria-hidden="true"><span>View profile</span><span class="fe-partner-card__arrow">→</span></span>
       {%- endif -%}
     </div>
   </a>
