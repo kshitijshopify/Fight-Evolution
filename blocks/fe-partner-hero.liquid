@@ -2,7 +2,7 @@
   assign partner = block.settings.partner | default: closest.metaobject | default: metaobject
   assign p_name = partner.name.value
 -%}
-<!-- fe-debug: c={{ closest.metaobject.system.handle }} g={{ metaobject.system.handle }} s={{ block.settings.partner.system.handle }} p={{ partner.system.type }} n={{ p_name }} gn={{ metaobject.name.value }} gr={{ metaobject.name }} -->
+<p class="fe-debug">fe-debug: c={{ closest.metaobject.system.handle }} g={{ metaobject.system.handle }} s={{ block.settings.partner.system.handle }} p={{ partner.system.type }} n={{ p_name }} gn={{ metaobject.name.value }} gr={{ metaobject.name }}</p>
 {%- if p_name != blank -%}
   {%- liquid
     assign banner = partner.banner_desktop.value
