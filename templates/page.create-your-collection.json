@@ -1,12 +1,36 @@
 {
   "sections": {
     "fe_intro": {
-      "type": "section",
+      "type": "hero",
       "settings": {
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "gap": 20,
+        "media_type_1": "image",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": true,
+        "overlay_color": "#0F1112B3",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
         "padding-block-start": 100,
-        "padding-block-end": 96
+        "padding-block-end": 72,
+        "image_1": "shopify://shop_images/fe-partner-banner-gym-ring.jpg"
       },
       "blocks": {
         "fe_text_51": {
@@ -25,7 +49,8 @@
             "text": "<h1>Create your collection.</h1>",
             "width": "100%",
             "type_preset": "h1",
-            "text_color": "#FFFFFF"
+            "text_color": "#FFFFFF",
+            "max_width": "normal"
           },
           "blocks": {}
         },
@@ -107,7 +132,7 @@
                 "fe_text_57": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>Get in touch</h3><p>Tell us who you are and what you have in mind.</p>",
+                    "text": "<h4>Get in touch</h4><p>Tell us who you are and what you have in mind.</p>",
                     "width": "100%",
                     "type_preset": "rte"
                   },
@@ -140,7 +165,7 @@
                 "fe_text_60": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>We build your collection</h3><p>We work with you on your merchandise and set up your profile and collection page.</p>",
+                    "text": "<h4>We build your collection</h4><p>We work with you on your merchandise and set up your profile and collection page.</p>",
                     "width": "100%",
                     "type_preset": "rte"
                   },
@@ -173,7 +198,7 @@
                 "fe_text_63": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>You share it</h3><p>Promote your collection with your own link and QR code.</p>",
+                    "text": "<h4>You share it</h4><p>Promote your collection with your own link and QR code.</p>",
                     "width": "100%",
                     "type_preset": "rte"
                   },
@@ -206,7 +231,7 @@
                 "fe_text_66": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>We handle the rest</h3><p>Production, checkout, shipping and customer service - all done by Fight Evolution.</p>",
+                    "text": "<h4>We handle the rest</h4><p>Production, checkout, shipping and customer service - all done by Fight Evolution.</p>",
                     "width": "100%",
                     "type_preset": "rte"
                   },
@@ -262,7 +287,7 @@
             "fe_text_70": {
               "type": "text",
               "settings": {
-                "text": "<h3>Dedicated profile and collection</h3><p>A page for your fighter, gym or promotion with your merchandise near the top.</p>",
+                "text": "<h4>Dedicated profile and collection</h4><p>A page for your fighter, gym or promotion with your merchandise near the top.</p>",
                 "width": "100%",
                 "type_preset": "rte"
               },
@@ -271,7 +296,7 @@
             "fe_text_71": {
               "type": "text",
               "settings": {
-                "text": "<h3>No stock, no fulfilment</h3><p>No upfront stock to buy or orders to pack.</p>",
+                "text": "<h4>No stock, no fulfilment</h4><p>No upfront stock to buy or orders to pack.</p>",
                 "width": "100%",
                 "type_preset": "rte"
               },
@@ -315,6 +340,7 @@
         "content_direction": "row",
         "vertical_on_mobile": true,
         "gap": 48,
+        "vertical_alignment": "flex-start",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
