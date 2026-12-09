@@ -1,0 +1,120 @@
+{%- liquid
+  assign all_events = shop.metaobjects.event.values
+  assign today = 'now' | date: '%Y-%m-%d'
+
+  # Build "date|index" keys for upcoming events, then sort by date.
+  assign keys = ''
+  for e in all_events
+    assign d = e.event_date.value | date: '%Y-%m-%d'
+    if d >= today
+      assign keys = keys | append: d | append: '|' | append: forloop.index0 | append: ','
+    endif
+  endfor
+  assign sorted_keys = keys | split: ',' | compact | sort
+
+  assign limit = block.settings.limit
+  if limit == 0
+    assign limit = 250
+  endif
+
+  assign states = ''
+  assign types = ''
+  for k in sorted_keys
+    assign idx = k | split: '|' | last | plus: 0
+    assign e = all_events[idx]
+    assign s = e.state.value | append: ','
+    assign t = e.event_type.value | append: ','
+    unless states contains s
+      assign states = states | append: s
+    endunless
+    unless types contains t
+      assign types = types | append: t
+    endunless
+  endfor
+  assign state_list = states | split: ',' | compact | sort
+  assign type_list = types | split: ',' | compact | sort
+-%}
+<fe-events-list class="fe-events" {{ block.shopify_attributes }}>
+  {%- if block.settings.heading != blank -%}
+    <div class="fe-events__header">
+      <h2 class="h2">{{ block.settings.heading }}</h2>
+      {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+        <a class="fe-link" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if sorted_keys.size > 0 -%}
+    {%- if block.settings.show_filters and sorted_keys.size > 1 -%}
+      <div class="fe-events__filters">
+        <label>
+          <span>State</span>
+          <select data-fe-filter="state">
+            <option value="">All states</option>
+            {%- for s in state_list -%}<option value="{{ s | handleize }}">{{ s }}</option>{%- endfor -%}
+          </select>
+        </label>
+        <label>
+          <span>Event type</span>
+          <select data-fe-filter="type">
+            <option value="">All types</option>
+            {%- for t in type_list -%}<option value="{{ t | handleize }}">{{ t }}</option>{%- endfor -%}
+          </select>
+        </label>
+      </div>
+    {%- endif -%}
+
+    <div class="fe-events__grid">
+      {%- for k in sorted_keys limit: limit -%}
+        {%- assign idx = k | split: '|' | last | plus: 0 -%}
+        {%- render 'fe-event-card', event: all_events[idx] -%}
+      {%- endfor -%}
+    </div>
+    <p class="fe-muted" data-fe-empty hidden>No upcoming events match those filters.</p>
+  {%- else -%}
+    <p class="fe-muted">{{ block.settings.empty_text }}</p>
+  {%- endif -%}
+</fe-events-list>
+<script src="{{ 'fe-events.js' | asset_url }}" defer></script>
+
+{% stylesheet %}
+  .fe-events { display: flex; flex-direction: column; gap: 28px; width: 100%; }
+  .fe-events__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .fe-events__header h2 { margin: 0; }
+  .fe-events__filters { display: flex; flex-wrap: wrap; gap: 16px; }
+  .fe-events__filters label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; font-weight: 500; }
+  .fe-events__filters select { min-height: 44px; min-width: 200px; padding: 0 12px; border: 1px solid var(--fe-border); background: #fff; font: inherit; }
+  .fe-events__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .fe-event-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--fe-border); }
+  .fe-event-card[hidden] { display: none; }
+  .fe-event-card__poster { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #e6eaeb; }
+  .fe-event-card__poster img, .fe-event-card__poster svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fe-event-card__date {
+    position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; align-items: center;
+    min-width: 56px; padding: 8px 6px; background: #111213; color: #fff; line-height: 1;
+  }
+  .fe-event-card__day { font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem; }
+  .fe-event-card__month { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; color: var(--fe-accent); }
+  .fe-event-card__body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
+  .fe-event-card__name { margin: 0; }
+  .fe-event-card__meta, .fe-event-card__desc { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+  .fe-event-card__cta { margin-top: auto; align-self: flex-start; }
+  .fe-event-card__desc + .fe-event-card__cta, .fe-event-card__meta + .fe-event-card__cta { margin-top: 12px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE events list",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Upcoming events" },
+    { "type": "range", "id": "limit", "label": "Events to show (0 = all)", "min": 0, "max": 24, "step": 1, "default": 0 },
+    { "type": "checkbox", "id": "show_filters", "label": "Show state and type filters", "default": true },
+    { "type": "text", "id": "link_label", "label": "Link label", "info": "e.g. View all events - for the homepage version" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "empty_text", "label": "Text when there are no upcoming events", "default": "No upcoming events right now - check back soon." },
+    { "type": "paragraph", "content": "Shows active Event entries from today onwards, soonest first. Past and draft events are hidden automatically." }
+  ],
+  "presets": [{ "name": "FE events list" }]
+}
+{% endschema %}

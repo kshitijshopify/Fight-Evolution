@@ -1,0 +1,58 @@
+{%- doc -%}
+  Fight Evolution event card.
+  @param {object} event - An `event` metaobject
+{%- enddoc -%}
+{%- liquid
+  assign e_date = event.event_date.value
+  assign e_state = event.state.value
+  assign e_type = event.event_type.value
+  assign e_collection = event.collection.value
+  if e_collection != blank
+    assign cta_url = e_collection.url
+    assign cta_external = false
+  else
+    assign cta_url = event.cta_link.value
+    assign cta_external = true
+  endif
+  assign cta_label = event.cta_label.value | default: 'Find out more'
+-%}
+<article
+  class="fe-event-card"
+  data-fe-event
+  data-fe-state="{{ e_state | handleize }}"
+  data-fe-type="{{ e_type | handleize }}"
+>
+  <div class="fe-event-card__poster">
+    {%- if event.poster.value != blank -%}
+      {{ event.poster.value | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 990px) 30vw, 90vw', alt: event.name.value }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'fe-placeholder' }}
+    {%- endif -%}
+    <time class="fe-event-card__date" datetime="{{ e_date | date: '%Y-%m-%d' }}">
+      <span class="fe-event-card__day">{{ e_date | date: '%d' }}</span>
+      <span class="fe-event-card__month">{{ e_date | date: '%b' }}</span>
+    </time>
+  </div>
+  <div class="fe-event-card__body">
+    <span class="fe-label">{{ e_type }}{% if event.disciplines.value != blank %} · {{ event.disciplines.value | join: ', ' }}{% endif %}</span>
+    <h3 class="h4 fe-event-card__name">{{ event.name.value }}</h3>
+    <p class="fe-muted fe-event-card__meta">
+      {{ e_date | date: '%A %-d %B %Y' }}{% if event.start_time.value != blank %} · {{ event.start_time.value }}{% endif %}<br>
+      {{ event.venue.value }}{% if e_state != blank %}, {{ e_state }}{% endif %}
+      {%- if event.organiser.value != blank -%}<br>By {{ event.organiser.value }}{%- endif -%}
+    </p>
+    {%- if event.description.value != blank -%}
+      <p class="fe-event-card__desc">{{ event.description.value }}</p>
+    {%- endif -%}
+    {%- if cta_url != blank -%}
+      <a
+        class="button fe-event-card__cta"
+        href="{{ cta_url }}"
+        {% if cta_external %}target="_blank" rel="noopener"{% endif %}
+      >
+        {{- cta_label -}}
+        {%- if cta_external %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif -%}
+      </a>
+    {%- endif -%}
+  </div>
+</article>

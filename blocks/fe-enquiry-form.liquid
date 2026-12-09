@@ -1,0 +1,89 @@
+{%- assign form_id = 'fe-enquiry-' | append: block.id -%}
+<div class="fe-enquiry" {{ block.shopify_attributes }}>
+  {%- form 'contact', id: form_id, class: 'fe-enquiry__form' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="fe-enquiry__success" role="status" tabindex="-1">
+        <strong>{{ block.settings.success_heading }}</strong>
+        <p>{{ block.settings.success_text }}</p>
+      </div>
+    {%- else -%}
+      {%- if form.errors -%}
+        <div class="fe-enquiry__errors" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <input type="hidden" name="contact[Form]" value="Create Your Collection enquiry">
+
+      <fieldset class="fe-enquiry__types">
+        <legend>I'm a <span aria-hidden="true">*</span></legend>
+        {%- assign types = 'Fighter,Gym,Promotion' | split: ',' -%}
+        {%- for t in types -%}
+          <label class="fe-enquiry__type">
+            <input type="radio" name="contact[Partner type]" value="{{ t }}" required {% if forloop.first %}checked{% endif %}>
+            <span>{{ t }}</span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+
+      <div class="fe-enquiry__row">
+        <label class="fe-field">
+          <span>Name or organisation <span aria-hidden="true">*</span></span>
+          <input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}">
+        </label>
+        <label class="fe-field">
+          <span>Email <span aria-hidden="true">*</span></span>
+          <input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+        </label>
+      </div>
+      <label class="fe-field">
+        <span>Instagram or website <span class="fe-muted">(optional)</span></span>
+        <input type="text" name="contact[Instagram or website]">
+      </label>
+      <label class="fe-field">
+        <span>Message <span class="fe-muted">(optional)</span></span>
+        <textarea name="contact[body]" rows="5">{{ form.body }}</textarea>
+      </label>
+      <button type="submit" class="button fe-enquiry__submit">{{ block.settings.button_label }}</button>
+      {%- if block.settings.note != blank -%}<p class="fe-muted fe-enquiry__note">{{ block.settings.note }}</p>{%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% stylesheet %}
+  .fe-enquiry { width: 100%; max-width: 720px; }
+  .fe-enquiry__form { display: flex; flex-direction: column; gap: 20px; }
+  .fe-enquiry__types { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fe-enquiry__types legend { font-weight: 500; margin-bottom: 10px; padding: 0; }
+  .fe-enquiry__type { position: relative; }
+  .fe-enquiry__type input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .fe-enquiry__type span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+    border: 1px solid var(--fe-border); background: #fff; font-weight: 500;
+  }
+  .fe-enquiry__type input:checked + span { background: #111213; border-color: #111213; color: #fff; }
+  .fe-enquiry__type input:focus-visible + span { outline: 2px solid var(--fe-accent-deep); outline-offset: 2px; }
+  .fe-enquiry__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .fe-field { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; font-weight: 500; }
+  .fe-field input, .fe-field textarea {
+    min-height: 48px; padding: 12px 14px; border: 1px solid var(--fe-border); background: #fff;
+    font: inherit; font-weight: 400; font-size: 1rem;
+  }
+  .fe-enquiry__submit { align-self: flex-start; }
+  .fe-enquiry__note { margin: 0; font-size: 0.8125rem; }
+  .fe-enquiry__success { padding: 20px; background: #fff; border: 1px solid var(--fe-accent-deep); }
+  .fe-enquiry__success p { margin: 6px 0 0; }
+  .fe-enquiry__errors { padding: 16px; border: 1px solid #b42318; background: #fff; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FE enquiry form",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send enquiry" },
+    { "type": "text", "id": "note", "label": "Note under button", "default": "We'll get back to you within a few business days." },
+    { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Thanks - we've got your enquiry." },
+    { "type": "text", "id": "success_text", "label": "Success text", "default": "We'll be in touch soon to talk about your collection." },
+    { "type": "paragraph", "content": "Submissions are emailed to the store's sender email (Settings → Notifications). Shopify doesn't store contact-form submissions in Admin." }
+  ],
+  "presets": [{ "name": "FE enquiry form" }]
+}
+{% endschema %}
