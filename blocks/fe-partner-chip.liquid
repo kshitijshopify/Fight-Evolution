@@ -1,19 +1,25 @@
 {%- liquid
   assign current = closest.product | default: product
-  assign partner = current.metafields.custom.partner.value
+  assign partner = nil
+  for c in current.collections
+    if c.metafields.custom.partner_type.value != blank
+      assign partner = c
+      break
+    endif
+  endfor
 -%}
-{%- if partner.name.value != blank -%}
-  <a href="{{ partner.system.url }}" class="fe-partner-chip" {{ block.shopify_attributes }}>
+{%- if partner != blank -%}
+  <a href="{{ partner.url }}" class="fe-partner-chip" {{ block.shopify_attributes }}>
     <span class="fe-partner-chip__logo">
-      {%- if partner.logo.value != blank -%}
-        {{ partner.logo.value | image_url: width: 80 | image_tag: alt: '' }}
+      {%- if partner.metafields.custom.logo.value != blank -%}
+        {{ partner.metafields.custom.logo.value | image_url: width: 80 | image_tag: alt: '' }}
       {%- endif -%}
     </span>
-    <span class="fe-partner-chip__name">{{ partner.name.value }} · {{ block.settings.label }}</span>
+    <span class="fe-partner-chip__name">{{ partner.title }} · {{ block.settings.label }}</span>
     <span class="fe-partner-chip__cta">{{ block.settings.link_label }} →</span>
   </a>
 {%- elsif request.design_mode -%}
-  <p class="fe-muted" {{ block.shopify_attributes }}>Partner chip: shows on partner products (custom.partner metafield). Hidden on Fight Evolution items.</p>
+  <p class="fe-muted" {{ block.shopify_attributes }}>Partner chip: shows on products that sit in a partner collection. Hidden on Fight Evolution items.</p>
 {%- endif -%}
 
 {% stylesheet %}

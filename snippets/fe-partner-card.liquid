@@ -2,23 +2,24 @@
   Fight Evolution partner card. Shared by fe-partner-cards, fe-partner-directory
   and fe-partner-affiliations.
 
-  @param {object} partner - A `partner` metaobject
+  @param {object} partner - A partner collection (collection with custom.partner_type set)
   @param {string} [size] - 'large' (banner + body) or 'compact' (logo row only)
   @param {string} [loading] - image loading attribute, defaults to lazy
 {%- enddoc -%}
 {%- liquid
   assign size = size | default: 'large'
   assign loading = loading | default: 'lazy'
-  assign p_name = partner.name.value
-  assign p_type = partner.partner_type.value
-  assign p_location = partner.location.value
-  assign p_disciplines = partner.disciplines.value | join: ' · '
-  assign p_logo = partner.logo.value
-  assign p_banner = partner.banner_desktop.value
+  assign mf = partner.metafields.custom
+  assign p_name = partner.title
+  assign p_type = mf.partner_type.value
+  assign p_location = mf.location.value
+  assign p_disciplines = mf.disciplines.value | join: ' · '
+  assign p_logo = mf.logo.value
+  assign p_banner = partner.image
 -%}
 {%- if p_name != blank -%}
   <a
-    href="{{ partner.system.url }}"
+    href="{{ partner.url }}"
     class="fe-partner-card fe-partner-card--{{ size }}"
     data-fe-type="{{ p_type | downcase | handleize }}"
     data-fe-name="{{ p_name | downcase | escape }}"

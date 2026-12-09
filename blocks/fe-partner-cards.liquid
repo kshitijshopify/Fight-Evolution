@@ -1,11 +1,19 @@
 {%- liquid
-  # Falls back to the newest partner entries when none are picked, so the block is never empty.
+  # Falls back to every partner collection (custom.partner_type set) when none are picked, so the block is never empty.
   assign partners = block.settings.partners
+  assign picked = true
   if partners == blank
-    assign partners = shop.metaobjects.partner.values
+    assign picked = false
+    assign partners = collections
   endif
+  assign partner_total = 0
+  for c in partners
+    if picked or c.metafields.custom.partner_type.value != blank
+      assign partner_total = partner_total | plus: 1
+    endif
+  endfor
 -%}
-{%- if partners != blank or request.design_mode -%}
+{%- if partner_total > 0 or request.design_mode -%}
   <div class="fe-partner-cards{% if block.settings.dark_cards %} fe-partner-cards--dark{% endif %}" {{ block.shopify_attributes }}>
     {%- if block.settings.heading != blank or block.settings.link_label != blank -%}
       <div class="fe-partner-cards__header">
@@ -19,9 +27,13 @@
       </div>
     {%- endif -%}
 
-    {%- if partners != blank -%}
+    {%- if partner_total > 0 -%}
       <div class="fe-partner-cards__track" style="--fe-cols: {{ block.settings.columns }};">
-        {%- for partner in partners limit: 4 -%}
+        {%- assign shown = 0 -%}
+        {%- for partner in partners -%}
+          {%- if picked == false and partner.metafields.custom.partner_type.value == blank -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
           <div class="fe-partner-cards__item">
             {%- render 'fe-partner-card', partner: partner, size: 'large' -%}
           </div>
@@ -58,12 +70,11 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Explore Partners" },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Official merchandise for the fighters, gyms and promotions we work with." },
     {
-      "type": "metaobject_list",
+      "type": "collection_list",
       "id": "partners",
       "label": "Partners",
-      "metaobject_type": "partner",
       "limit": 4,
-      "info": "Pick 2-4 partners. Only picked partners are shown - no empty cards."
+      "info": "Pick 2-4 partner collections. Leave empty to show every partner collection."
     },
     {
       "type": "range", "id": "columns", "label": "Columns on desktop",

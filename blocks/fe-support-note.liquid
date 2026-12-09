@@ -1,13 +1,19 @@
 {%- liquid
   assign current = closest.product | default: product
-  assign partner = current.metafields.custom.partner.value
+  assign partner = nil
+  for c in current.collections
+    if c.metafields.custom.partner_type.value != blank
+      assign partner = c
+      break
+    endif
+  endfor
 -%}
-{%- if partner.name.value != blank -%}
+{%- if partner != blank -%}
   <div class="fe-support-note" {{ block.shopify_attributes }}>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
     <div>
       <strong>{{ block.settings.heading }}</strong>
-      <p class="fe-muted">{{ block.settings.text | replace: '[partner]', partner.name.value }}</p>
+      <p class="fe-muted">{{ block.settings.text | replace: '[partner]', partner.title }}</p>
     </div>
   </div>
 {%- elsif request.design_mode -%}

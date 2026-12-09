@@ -1,10 +1,17 @@
 {%- liquid
-  assign all_partners = shop.metaobjects.partner.values
+  # Every collection with a Partner type set is a partner (no template assignment needed to be listed).
+  assign partner_ids = ''
   assign fighters = 0
   assign gyms = 0
   assign promotions = 0
-  for p in all_partners
-    case p.partner_type.value
+  assign partner_count = 0
+  for p in collections
+    assign p_type = p.metafields.custom.partner_type.value
+    if p_type == blank
+      continue
+    endif
+    assign partner_count = partner_count | plus: 1
+    case p_type
       when 'Fighter'
         assign fighters = fighters | plus: 1
       when 'Gym'
@@ -30,9 +37,10 @@
     {%- endif -%}
   </div>
 
-  {%- if all_partners.size > 0 -%}
+  {%- if partner_count > 0 -%}
     <div class="fe-directory__grid">
-      {%- for partner in all_partners -%}
+      {%- for partner in collections -%}
+        {%- if partner.metafields.custom.partner_type.value == blank -%}{%- continue -%}{%- endif -%}
         <div class="fe-directory__item" data-fe-item>
           {%- render 'fe-partner-card', partner: partner, size: 'large' -%}
         </div>
@@ -40,7 +48,7 @@
     </div>
     <p class="fe-directory__empty fe-muted" data-fe-empty hidden>No partners match that search.</p>
   {%- else -%}
-    <p class="fe-muted">Partners will appear here once they're added in Admin → Content → Metaobjects → Partner.</p>
+    <p class="fe-muted">Partners will appear here once they're created in Admin → Products → Collections with a Partner type set.</p>
   {%- endif -%}
 </fe-partner-directory>
 
@@ -77,7 +85,7 @@
   "tag": null,
   "settings": [
     { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
-    { "type": "paragraph", "content": "Lists every Partner entry. Type tabs only appear when that type has partners. Link to a tab with ?type=fighter, ?type=gym or ?type=promotion." }
+    { "type": "paragraph", "content": "Lists every collection that has a Partner type set. Type tabs only appear when that type has partners. Link to a tab with ?type=fighter, ?type=gym or ?type=promotion." }
   ],
   "presets": [{ "name": "FE partner directory" }]
 }

@@ -1,17 +1,18 @@
 {%- liquid
-  # On metaobject templates `closest.metaobject` can be a non-blank empty drop, so prefer the `metaobject` global.
+  # A partner is a collection using the partner template; its content lives in custom.* collection metafields.
   assign partner = block.settings.partner
   if partner == blank
-    assign partner = metaobject
+    assign partner = collection
   endif
-  assign p_name = partner.name.value
+  assign mf = partner.metafields.custom
+  assign p_name = partner.title
 -%}
 {%- if p_name != blank -%}
   {%- liquid
-    assign banner = partner.banner_desktop.value
-    assign banner_mobile = partner.banner_mobile.value | default: banner
-    assign logo = partner.logo.value
-    assign disciplines = partner.disciplines.value
+    assign banner = partner.image
+    assign banner_mobile = mf.banner_mobile.value | default: banner
+    assign logo = mf.logo.value
+    assign disciplines = mf.disciplines.value
   -%}
   <div class="fe-partner-hero" {{ block.shopify_attributes }}>
     <div class="fe-partner-hero__banner">
@@ -36,19 +37,19 @@
 
       <div class="fe-partner-hero__row">
         <div class="fe-partner-hero__main">
-          {%- if partner.partner_type.value != blank -%}
-            <span class="fe-label">{{ partner.partner_type.value }} · Official partner</span>
+          {%- if mf.partner_type.value != blank -%}
+            <span class="fe-label">{{ mf.partner_type.value }} · Official partner</span>
           {%- endif -%}
           <h1 class="h2 fe-partner-hero__name">{{ p_name }}</h1>
-          {%- if partner.short_intro.value != blank -%}
-            <p class="fe-partner-hero__intro">{{ partner.short_intro.value }}</p>
+          {%- if mf.short_intro.value != blank -%}
+            <p class="fe-partner-hero__intro">{{ mf.short_intro.value }}</p>
           {%- endif -%}
-          {%- if partner.location.value != blank or disciplines != blank -%}
+          {%- if mf.location.value != blank or disciplines != blank -%}
             <div class="fe-partner-hero__meta">
-              {%- if partner.location.value != blank -%}
+              {%- if mf.location.value != blank -%}
                 <span class="fe-partner-hero__location">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                  {{ partner.location.value }}
+                  {{ mf.location.value }}
                 </span>
               {%- endif -%}
               {%- for d in disciplines -%}
@@ -60,18 +61,18 @@
 
         <div class="fe-partner-hero__actions">
           <div class="fe-partner-hero__socials">
-            {%- if partner.instagram.value != blank -%}
-              <a href="{{ partner.instagram.value }}" class="fe-icon-link" target="_blank" rel="noopener" aria-label="{{ p_name }} on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+            {%- if mf.instagram.value != blank -%}
+              <a href="{{ mf.instagram.value }}" class="fe-icon-link" target="_blank" rel="noopener" aria-label="{{ p_name }} on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
             {%- endif -%}
-            {%- if partner.facebook.value != blank -%}
-              <a href="{{ partner.facebook.value }}" class="fe-icon-link" target="_blank" rel="noopener" aria-label="{{ p_name }} on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+            {%- if mf.facebook.value != blank -%}
+              <a href="{{ mf.facebook.value }}" class="fe-icon-link" target="_blank" rel="noopener" aria-label="{{ p_name }} on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
             {%- endif -%}
-            {%- if partner.website.value != blank -%}
-              <a href="{{ partner.website.value }}" class="fe-icon-link" target="_blank" rel="noopener" aria-label="{{ p_name }} website"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></a>
+            {%- if mf.website.value != blank -%}
+              <a href="{{ mf.website.value }}" class="fe-icon-link" target="_blank" rel="noopener" aria-label="{{ p_name }} website"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></a>
             {%- endif -%}
           </div>
           <fe-share-button>
-            <button type="button" class="button button-secondary fe-share" data-url="{{ request.origin }}{{ partner.system.url }}" data-title="{{ p_name | escape }} - Fight Evolution">
+            <button type="button" class="button button-secondary fe-share" data-url="{{ request.origin }}{{ partner.url }}" data-title="{{ p_name | escape }} - Fight Evolution">
               <span data-fe-share-label>Share profile</span>
             </button>
           </fe-share-button>
@@ -81,7 +82,7 @@
   </div>
   <script src="{{ 'fe-partner.js' | asset_url }}" defer></script>
 {%- elsif request.design_mode -%}
-  <p class="fe-muted" {{ block.shopify_attributes }}>Partner hero: shows the current partner on a partner profile page, or pick one in settings to preview.</p>
+  <p class="fe-muted" {{ block.shopify_attributes }}>Partner hero: shows the current partner on a partner collection page, or pick one in settings to preview.</p>
 {%- endif -%}
 
 {% stylesheet %}
@@ -120,11 +121,10 @@
   "tag": null,
   "settings": [
     {
-      "type": "metaobject",
+      "type": "collection",
       "id": "partner",
-      "label": "Partner (preview only)",
-      "metaobject_type": "partner",
-      "info": "Leave empty on the partner profile template - it shows the current partner automatically."
+      "label": "Partner collection (preview only)",
+      "info": "Leave empty on the partner collection template - it shows the current collection automatically."
     }
   ],
   "presets": [{ "name": "FE partner hero" }]

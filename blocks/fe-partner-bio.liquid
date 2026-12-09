@@ -1,17 +1,16 @@
 {%- liquid
-  # On metaobject templates `closest.metaobject` can be a non-blank empty drop, so prefer the `metaobject` global.
   assign partner = block.settings.partner
   if partner == blank
-    assign partner = metaobject
+    assign partner = collection
   endif
 -%}
-{%- if partner.bio.value != blank -%}
+{%- if partner.description != blank -%}
   <div class="fe-partner-bio" {{ block.shopify_attributes }}>
-    <h2 class="h3">{{ block.settings.heading_prefix }} {{ partner.name.value }}</h2>
-    <div class="rte fe-partner-bio__body">{{ partner.bio | metafield_tag }}</div>
+    <h2 class="h3">{{ block.settings.heading_prefix }} {{ partner.title }}</h2>
+    <div class="rte fe-partner-bio__body">{{ partner.description }}</div>
   </div>
 {%- elsif request.design_mode -%}
-  <p class="fe-muted" {{ block.shopify_attributes }}>Partner bio: shows the partner's Bio field. Hidden when empty.</p>
+  <p class="fe-muted" {{ block.shopify_attributes }}>Partner bio: shows the collection description. Hidden when empty.</p>
 {%- endif -%}
 
 {% stylesheet %}
@@ -25,7 +24,7 @@
   "tag": null,
   "settings": [
     { "type": "text", "id": "heading_prefix", "label": "Heading prefix", "default": "About" },
-    { "type": "metaobject", "id": "partner", "label": "Partner (preview only)", "metaobject_type": "partner" }
+    { "type": "collection", "id": "partner", "label": "Partner collection (preview only)" }
   ],
   "presets": [{ "name": "FE partner bio" }]
 }

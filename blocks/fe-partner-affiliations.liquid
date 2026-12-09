@@ -1,27 +1,23 @@
 {%- liquid
-  # On metaobject templates `closest.metaobject` can be a non-blank empty drop, so prefer the `metaobject` global.
   assign partner = block.settings.partner
   if partner == blank
-    assign partner = metaobject
+    assign partner = collection
   endif
-  assign this_id = partner.system.id
-
+  assign this_id = partner.id
   # Partners this one links to
-  assign linked = partner.affiliations.value
-
+  assign linked = partner.metafields.custom.affiliations.value
   # Partners that link back to this one (e.g. fighters who list this gym)
   assign reverse_ids = ''
-  for other in shop.metaobjects.partner.values
-    if other.system.id == this_id
+  for other in collections
+    if other.id == this_id or other.metafields.custom.partner_type.value == blank
       continue
     endif
-    for aff in other.affiliations.value
-      if aff.system.id == this_id
-        assign reverse_ids = reverse_ids | append: other.system.id | append: ','
+    for aff in other.metafields.custom.affiliations.value
+      if aff.id == this_id
+        assign reverse_ids = reverse_ids | append: other.id | append: ','
       endif
     endfor
   endfor
-
   assign shown_ids = ''
   assign count = linked.size
   if reverse_ids != ''
@@ -33,14 +29,14 @@
     <h2 class="h6">{{ block.settings.heading }}</h2>
     <div class="fe-affiliations__list">
       {%- for aff in linked -%}
-        {%- assign key = aff.system.id | append: ',' -%}
+        {%- assign key = aff.id | append: ',' -%}
         {%- unless shown_ids contains key -%}
           {%- assign shown_ids = shown_ids | append: key -%}
           {%- render 'fe-partner-card', partner: aff, size: 'compact' -%}
         {%- endunless -%}
       {%- endfor -%}
-      {%- for other in shop.metaobjects.partner.values -%}
-        {%- assign key = other.system.id | append: ',' -%}
+      {%- for other in collections -%}
+        {%- assign key = other.id | append: ',' -%}
         {%- if reverse_ids contains key -%}
           {%- unless shown_ids contains key -%}
             {%- assign shown_ids = shown_ids | append: key -%}
@@ -66,7 +62,7 @@
   "tag": null,
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Affiliations" },
-    { "type": "metaobject", "id": "partner", "label": "Partner (preview only)", "metaobject_type": "partner" }
+    { "type": "collection", "id": "partner", "label": "Partner collection (preview only)" }
   ],
   "presets": [{ "name": "FE partner affiliations" }]
 }

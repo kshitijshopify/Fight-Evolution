@@ -1,14 +1,18 @@
 {%- liquid
   assign max_items = section.settings.max_products
   assign current = closest.product | default: product
-  assign partner = current.metafields.custom.partner.value
-  assign on_partner_page = false
-  if partner == blank
-    assign page_partner = metaobject
-    if page_partner.partner_type != blank
-      assign partner = page_partner
-      assign on_partner_page = true
+  # A partner is a collection with custom.partner_type set. On a product, find the partner collection it sits in.
+  assign partner = nil
+  for c in current.collections
+    if c.metafields.custom.partner_type.value != blank
+      assign partner = c
+      break
     endif
+  endfor
+  assign on_partner_page = false
+  if partner == blank and collection.metafields.custom.partner_type.value != blank
+    assign partner = collection
+    assign on_partner_page = true
   endif
 
   assign show = true
@@ -24,12 +28,12 @@
   if show
     case section.settings.source
       when 'partner'
-        assign source_collection = partner.collection.value
+        assign source_collection = partner
       when 'affiliated_gym'
-        if partner.partner_type.value == 'Fighter'
-          for aff in partner.affiliations.value
-            if aff.partner_type.value == 'Gym' and aff.collection.value != blank
-              assign source_collection = aff.collection.value
+        if partner.metafields.custom.partner_type.value == 'Fighter'
+          for aff in partner.metafields.custom.affiliations.value
+            if aff.metafields.custom.partner_type.value == 'Gym'
+              assign source_collection = aff
               break
             endif
           endfor
