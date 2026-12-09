@@ -39,9 +39,9 @@
   .fe-numbered-list { list-style: none; margin: 0; padding: 0; width: 100%; counter-reset: none; }
   .fe-numbered-list__item {
     display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: baseline;
-    padding: 22px 0; border-top: 1px solid var(--fe-border);
+    padding: 22px 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
-  .fe-numbered-list__item:last-child { border-bottom: 1px solid var(--fe-border); }
+  .fe-numbered-list__item:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
   .fe-numbered-list__num {
     font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem; line-height: 1;
     color: var(--fe-accent); letter-spacing: 0.02em;
@@ -50,7 +50,7 @@
     margin: 0 0 6px; font-family: var(--font-heading--family); font-weight: 700;
     font-size: 1.125rem; line-height: 1.3; text-transform: none;
   }
-  .fe-numbered-list__text { margin: 0; color: var(--fe-muted); font-size: 0.9375rem; line-height: 1.55; }
+  .fe-numbered-list__text { margin: 0; color: color-mix(in srgb, currentColor 68%, transparent); font-size: 0.9375rem; line-height: 1.55; }
   @media (max-width: 749px) {
     .fe-numbered-list__item { grid-template-columns: 48px 1fr; padding: 18px 0; }
     .fe-numbered-list__num { font-size: 1.25rem; }

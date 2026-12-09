@@ -6,7 +6,7 @@
   endif
 -%}
 {%- if partners != blank or request.design_mode -%}
-  <div class="fe-partner-cards" {{ block.shopify_attributes }}>
+  <div class="fe-partner-cards{% if block.settings.dark_cards %} fe-partner-cards--dark{% endif %}" {{ block.shopify_attributes }}>
     {%- if block.settings.heading != blank or block.settings.link_label != blank -%}
       <div class="fe-partner-cards__header">
         <div>
@@ -54,6 +54,7 @@
   "name": "FE partner cards",
   "tag": null,
   "settings": [
+    { "type": "checkbox", "id": "dark_cards", "label": "Dark cards (for a dark section background)", "default": false },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Explore Partners" },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Official merchandise for the fighters, gyms and promotions we work with." },
     {

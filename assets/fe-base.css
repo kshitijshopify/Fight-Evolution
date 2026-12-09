@@ -4,14 +4,14 @@
    and a few fe- utilities used by custom blocks. */
 
 :root {
-  --fe-page: #0f1112;        /* page background (palette background) */
-  --fe-surface: #1a1d1f;     /* cards and alternate bands (palette color1) */
-  --fe-surface-2: #24282b;   /* image wells, logo discs */
-  --fe-ink: #f4f5f5;         /* primary text (palette foreground) */
-  --fe-accent: #538ea0;      /* logo teal - labels, links, focus (5.3:1 on page) */
-  --fe-accent-deep: #3b7080; /* filled buttons with white text */
-  --fe-muted: #9aa3a6;       /* secondary text (7.4:1 on page) */
-  --fe-border: #2a2f32;      /* matches palette color2 */
+  --fe-page: #ffffff;        /* page background (palette background) */
+  --fe-surface: #f2f2f2;     /* tiles and alternate bands (palette color1) */
+  --fe-surface-2: #e8e8e8;   /* image wells, logo discs */
+  --fe-ink: #111111;         /* primary text (palette foreground) */
+  --fe-accent: #538ea0;      /* logo teal - accents on dark bands */
+  --fe-accent-deep: #3b7080; /* teal on white (5.5:1) and filled buttons */
+  --fe-muted: #5b6366;       /* secondary text (6.4:1 on white) */
+  --fe-border: #e2e2e2;      /* matches palette color2 */
 }
 
 /* Eyebrow / label, e.g. partner type */
@@ -21,7 +21,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fe-accent);
+  color: var(--fe-accent-deep);
 }
 
 .fe-muted {
@@ -51,7 +51,7 @@
   text-decoration: none;
   transition: border-color 0.2s ease;
 }
-.fe-partner-card:hover { border-color: var(--fe-accent); }
+.fe-partner-card:hover { border-color: var(--fe-ink); }
 .fe-partner-card:focus-visible { outline: 2px solid var(--fe-accent); outline-offset: 2px; }
 .fe-partner-card__banner { aspect-ratio: 16 / 7; overflow: hidden; background: var(--fe-surface-2); }
 .fe-partner-card__banner img,
@@ -80,10 +80,15 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.fe-link:hover { color: var(--fe-accent); }
+.fe-link:hover { color: var(--fe-accent-deep); }
 
-/* Partner cards sitting on a surface band (homepage) use the page tone for contrast */
-.fe-partner-cards .fe-partner-card { background: var(--fe-page); }
+/* Partner cards on a dark band (homepage Explore Partners) */
+.fe-partner-cards--dark .fe-partner-card { background: #1a1a1a; border-color: #2c2c2c; color: #ffffff; }
+.fe-partner-cards--dark .fe-partner-card:hover { border-color: #ffffff; }
+.fe-partner-cards--dark .fe-partner-card .fe-label { color: var(--fe-accent); }
+.fe-partner-cards--dark .fe-partner-card .fe-muted,
+.fe-partner-cards--dark .fe-muted { color: #a3a3a3; }
+.fe-partner-cards--dark .fe-partner-card__logo { background: #2c2c2c; color: #ffffff; }
 
 /* Footer: the newsletter is the 5th block, which Horizon spans across the full row.
    Give it a divider so it reads as its own band under the menus. */
@@ -91,4 +96,4 @@
 .footer-content--isolated-grid-item-tablet > :last-child { border-top: 1px solid var(--fe-border); }
 
 /* Colour swatches: keep dark swatches visible on the dark background */
-.swatch { box-shadow: 0 0 0 1px rgba(244, 245, 245, 0.28); }
+.swatch { box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.12); }

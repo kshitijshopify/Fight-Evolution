@@ -133,9 +133,9 @@
                 "input_style": "custom",
                 "border_width": 1,
                 "border_radius": 0,
-                "input_background_color": "#0F1112",
-                "input_text_color": "#F4F5F5",
-                "input_border_color": "#2A2F32",
+                "input_background_color": "#FFFFFF",
+                "input_text_color": "#111111",
+                "input_border_color": "#111111",
                 "style_class": "button",
                 "display_type": "text",
                 "label": "Subscribe",
@@ -162,7 +162,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 40,
-        "background_color": "#1A1D1F",
+        "background_color": "#FFFFFF",
         "padding-block-start": 56,
         "padding-block-end": 40
       }
@@ -204,7 +204,7 @@
         "gap": 24,
         "divider_thickness": 1,
         "divider_color": "{{ settings.color_palette.color2 }}",
-        "background_color": "#1A1D1F",
+        "background_color": "#FFFFFF",
         "padding-block-start": 20,
         "padding-block-end": 48
       }
