@@ -1,0 +1,88 @@
+{%- doc -%}
+  Collection description limited to 2 lines, with a "Read more ..." toggle.
+  The toggle shows when the description is longer than the word limit, or when it
+  still overflows 2 lines (for example on narrow screens).
+{%- enddoc -%}
+{%- liquid
+  assign source = closest.collection
+  if source == blank
+    assign source = collection
+  endif
+  assign desc = source.description
+  assign word_limit = block.settings.word_limit | default: 20
+  assign word_count = desc | strip_html | split: ' ' | size
+-%}
+{%- if desc != blank -%}
+  <div
+    class="fe-clamp{% if word_count > word_limit %} fe-clamp--long{% endif %}"
+    data-fe-clamp
+    {{ block.shopify_attributes }}
+  >
+    <div class="fe-clamp__text rte" id="fe-clamp-{{ block.id }}">{{ desc }}</div>
+    <button
+      type="button"
+      class="fe-clamp__toggle"
+      aria-expanded="false"
+      aria-controls="fe-clamp-{{ block.id }}"
+      data-fe-clamp-toggle
+      data-more="Read more ..."
+      data-less="Show less"
+      {% unless word_count > word_limit %}hidden{% endunless %}
+    >Read more ...</button>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .fe-clamp { width: 100%; max-width: 72ch; }
+  .fe-clamp__text > :first-child { margin-top: 0; }
+  .fe-clamp__text > :last-child { margin-bottom: 0; }
+  .fe-clamp:not(.is-open) .fe-clamp__text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .fe-clamp:not(.is-open) .fe-clamp__text > * { display: inline; margin: 0; }
+  .fe-clamp__toggle {
+    margin-top: 6px; padding: 0; background: none; border: 0; cursor: pointer;
+    font: inherit; font-weight: 600; font-size: 0.875rem; color: var(--fe-accent-deep, #3b7080);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .fe-clamp__toggle:hover { color: var(--fe-ink, #111); }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function check(root) {
+      root.querySelectorAll('[data-fe-clamp]:not(.is-open)').forEach(function (el) {
+        var text = el.querySelector('.fe-clamp__text');
+        var btn = el.querySelector('[data-fe-clamp-toggle]');
+        if (!text || !btn) return;
+        if (text.scrollHeight > text.clientHeight + 1) btn.hidden = false;
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-fe-clamp-toggle]');
+      if (!btn) return;
+      var el = btn.closest('[data-fe-clamp]');
+      var open = el.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { check(document); });
+    else check(document);
+    window.addEventListener('resize', function () { check(document); });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "FE collection description",
+  "tag": null,
+  "settings": [
+    { "type": "range", "id": "word_limit", "label": "Show Read more above this many words", "min": 10, "max": 60, "step": 1, "default": 20 }
+  ],
+  "presets": [{ "name": "FE collection description" }]
+}
+{% endschema %}
