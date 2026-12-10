@@ -155,7 +155,7 @@
         ticking = true;
         requestAnimationFrame(function () { ticking = false; update(); });
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true, capture: true });
       window.addEventListener('resize', onScroll);
       update();
     }
