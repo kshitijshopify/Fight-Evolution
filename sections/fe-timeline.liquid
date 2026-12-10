@@ -1,0 +1,235 @@
+{%- doc -%}
+  Timeline "How it works": numbered steps along a vertical line that fills as you scroll,
+  each step with text and an image beside it. Image side, ratio, colors and spacing are settings.
+{%- enddoc -%}
+{%- liquid
+  assign s = section.settings
+  assign step_count = section.blocks.size
+-%}
+<section
+  id="fe-tl-{{ section.id }}"
+  class="fe-tl fe-tl--img-{{ s.image_side }}{% if s.alternate %} fe-tl--alt{% endif %}"
+  data-fe-timeline
+  style="
+    --tl-bg: {{ s.bg_color }};
+    --tl-text: {{ s.text_color }};
+    --tl-heading: {{ s.heading_color }};
+    --tl-accent: {{ s.accent_color }};
+    --tl-line: {{ s.line_color }};
+    --tl-ratio: {{ s.image_ratio }};
+    --tl-radius: {{ s.image_radius }}px;
+    --tl-img-w: {{ s.image_width }}%;
+    --tl-gap: {{ s.step_gap }}px;
+    --tl-pt: {{ s.padding_top }}px;
+    --tl-pb: {{ s.padding_bottom }}px;
+    --tl-max: {{ s.max_width }}px;
+  "
+>
+  <div class="fe-tl__inner">
+    {%- if s.eyebrow != blank or s.heading != blank or s.intro != blank -%}
+      <header class="fe-tl__head">
+        {%- if s.eyebrow != blank -%}<p class="fe-tl__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="fe-tl__heading">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.intro != blank -%}<p class="fe-tl__intro">{{ s.intro }}</p>{%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="fe-tl__list" role="list">
+      <div class="fe-tl__track" aria-hidden="true"><span class="fe-tl__progress" data-fe-tl-progress></span></div>
+      {%- for block in section.blocks -%}
+        <div class="fe-tl__step{% assign odd = forloop.index | modulo: 2 %}{% if odd == 0 %} fe-tl__step--even{% endif %}" role="listitem" data-fe-tl-step {{ block.shopify_attributes }}>
+          <span class="fe-tl__marker" aria-hidden="true">
+            {%- if s.show_numbers -%}{{ forloop.index }}{%- endif -%}
+          </span>
+          <div class="fe-tl__content">
+            <div class="fe-tl__text">
+              {%- if s.show_numbers -%}
+                <span class="fe-tl__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}<h3 class="fe-tl__title">{{ block.settings.title }}</h3>{%- endif -%}
+              {%- if block.settings.text != blank -%}<div class="fe-tl__body">{{ block.settings.text }}</div>{%- endif -%}
+              {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+                <a class="fe-tl__link" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.image != blank or s.show_placeholders -%}
+              <div class="fe-tl__media">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1200
+                    | image_tag: widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 40vw, 90vw', loading: 'lazy', class: 'fe-tl__img', alt: block.settings.title
+                  }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'fe-tl__img fe-tl__ph' }}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .fe-tl { background: var(--tl-bg); color: var(--tl-text); padding: var(--tl-pt) 20px var(--tl-pb); }
+  .fe-tl__inner { max-width: var(--tl-max); margin: 0 auto; }
+  .fe-tl__head { margin-bottom: 48px; max-width: 60ch; }
+  .fe-tl__eyebrow { margin: 0 0 8px; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tl-accent); font-weight: 600; }
+  .fe-tl__heading { margin: 0; color: var(--tl-heading); text-transform: uppercase; line-height: 1; font-size: clamp(2rem, 5vw, 3.5rem); }
+  .fe-tl__intro { margin: 16px 0 0; color: var(--tl-text); }
+
+  .fe-tl__list { margin: 0; padding: 0; position: relative; display: grid; gap: var(--tl-gap); }
+  .fe-tl__track { position: absolute; top: 14px; bottom: 14px; left: 13px; width: 2px; background: var(--tl-line); border-radius: 2px; }
+  .fe-tl__progress { display: block; width: 100%; height: 0; background: var(--tl-accent); border-radius: 2px; transition: height 0.12s linear; }
+
+  .fe-tl__step { position: relative; padding-left: 56px; }
+  .fe-tl__marker {
+    position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 0.75rem; font-weight: 700; line-height: 1;
+    background: var(--tl-bg); color: var(--tl-text); border: 2px solid var(--tl-line);
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s;
+  }
+  .fe-tl__step.is-active .fe-tl__marker { background: var(--tl-accent); border-color: var(--tl-accent); color: var(--tl-bg); transform: scale(1.08); }
+
+  .fe-tl__content { display: grid; gap: 20px; align-items: center; }
+  .fe-tl__num { display: block; margin-bottom: 6px; font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--tl-accent); font-weight: 600; }
+  .fe-tl__title { margin: 0 0 8px; color: var(--tl-heading); font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.15; }
+  .fe-tl__body { color: var(--tl-text); }
+  .fe-tl__body > :first-child { margin-top: 0; }
+  .fe-tl__body > :last-child { margin-bottom: 0; }
+  .fe-tl__link { display: inline-block; margin-top: 12px; color: var(--tl-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .fe-tl__media { width: 100%; }
+  .fe-tl__img { display: block; width: 100%; height: auto; aspect-ratio: var(--tl-ratio); object-fit: cover; border-radius: var(--tl-radius); background: var(--tl-line); }
+  .fe-tl__ph { fill: currentColor; opacity: 0.35; }
+
+  .fe-tl__step { opacity: 0.55; transition: opacity 0.3s; }
+  .fe-tl__step.is-active { opacity: 1; }
+
+  @media (min-width: 750px) {
+    .fe-tl { padding-inline: 40px; }
+    .fe-tl__step { padding-left: 72px; }
+    .fe-tl__content { grid-template-columns: minmax(0, calc(100% - var(--tl-img-w) - 40px)) minmax(0, var(--tl-img-w)); gap: 40px; }
+    .fe-tl--img-left .fe-tl__content { grid-template-columns: minmax(0, var(--tl-img-w)) minmax(0, calc(100% - var(--tl-img-w) - 40px)); }
+    .fe-tl--img-left .fe-tl__media { order: -1; }
+    /* alternate: flip every second step relative to the chosen side */
+    .fe-tl--alt.fe-tl--img-right .fe-tl__step--even .fe-tl__content { grid-template-columns: minmax(0, var(--tl-img-w)) minmax(0, calc(100% - var(--tl-img-w) - 40px)); }
+    .fe-tl--alt.fe-tl--img-right .fe-tl__step--even .fe-tl__media { order: -1; }
+    .fe-tl--alt.fe-tl--img-left .fe-tl__step--even .fe-tl__content { grid-template-columns: minmax(0, calc(100% - var(--tl-img-w) - 40px)) minmax(0, var(--tl-img-w)); }
+    .fe-tl--alt.fe-tl--img-left .fe-tl__step--even .fe-tl__media { order: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fe-tl__progress, .fe-tl__marker, .fe-tl__step { transition: none; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function init(root) {
+      var steps = root.querySelectorAll('[data-fe-tl-step]');
+      var bar = root.querySelector('[data-fe-tl-progress]');
+      var list = root.querySelector('.fe-tl__list');
+      if (!steps.length || !bar || !list) return;
+      var designMode = !!(window.Shopify && Shopify.designMode);
+      function update() {
+        var vh = window.innerHeight || 800;
+        var trigger = vh * 0.6;
+        var rect = list.getBoundingClientRect();
+        var firstMarker = steps[0].querySelector('.fe-tl__marker').getBoundingClientRect();
+        var start = firstMarker.top + 14;
+        var filled = Math.max(0, Math.min(trigger - start, rect.bottom - start - 14));
+        var lastMarker = steps[steps.length - 1].querySelector('.fe-tl__marker').getBoundingClientRect();
+        var max = lastMarker.top + 14 - start;
+        if (designMode) filled = max;
+        bar.style.height = Math.min(filled, max) + 'px';
+        steps.forEach(function (step) {
+          var m = step.querySelector('.fe-tl__marker').getBoundingClientRect();
+          step.classList.toggle('is-active', designMode || m.top + 14 <= trigger);
+        });
+      }
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; update(); });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }
+    function boot() { document.querySelectorAll('[data-fe-timeline]').forEach(init); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+    document.addEventListener('shopify:section:load', boot);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "FE timeline",
+  "tag": null,
+  "class": "fe-tl-wrapper",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it works" },
+    { "type": "textarea", "id": "intro", "label": "Intro text" },
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "image_side", "label": "Image side", "default": "right", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "right", "label": "Right" }
+    ] },
+    { "type": "checkbox", "id": "alternate", "label": "Alternate image side on every second step", "default": false },
+    { "type": "range", "id": "image_width", "label": "Image width", "min": 25, "max": 60, "step": 5, "unit": "%", "default": 40 },
+    { "type": "select", "id": "image_ratio", "label": "Image aspect ratio", "default": "4 / 3", "options": [
+      { "value": "1 / 1", "label": "Square (1:1)" },
+      { "value": "4 / 3", "label": "Landscape (4:3)" },
+      { "value": "3 / 2", "label": "Landscape (3:2)" },
+      { "value": "16 / 9", "label": "Wide (16:9)" },
+      { "value": "3 / 4", "label": "Portrait (3:4)" },
+      { "value": "4 / 5", "label": "Portrait (4:5)" }
+    ] },
+    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "show_numbers", "label": "Show step numbers", "default": true },
+    { "type": "checkbox", "id": "show_placeholders", "label": "Show image placeholder when a step has no image", "default": false },
+    { "type": "range", "id": "step_gap", "label": "Space between steps", "min": 24, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "max_width", "label": "Max content width", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading and titles", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Body text", "default": "#5b6366" },
+    { "type": "color", "id": "accent_color", "label": "Accent (progress line, markers, numbers)", "default": "#3b7080" },
+    { "type": "color", "id": "line_color", "label": "Timeline line (unfilled)", "default": "#e2e2e2" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe this step.</p>" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "FE timeline",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Get in touch", "text": "<p>Tell us who you are and what you have in mind.</p>" } },
+        { "type": "step", "settings": { "title": "We build your collection", "text": "<p>We work with you on your merchandise and set up your profile and collection page.</p>" } },
+        { "type": "step", "settings": { "title": "You share it", "text": "<p>Promote your collection with your own link and QR code.</p>" } },
+        { "type": "step", "settings": { "title": "We handle the rest", "text": "<p>Production, checkout, shipping and customer service - all done by Fight Evolution.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
