@@ -126,3 +126,68 @@
 
 /* Colour swatches: keep dark swatches visible on the dark background */
 .swatch { box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.12); }
+
+/* ===== Header dropdown: compact panel anchored under the hovered nav item (desktop) ===== */
+@media (min-width: 990px) {
+  #header-component .menu-list__list-item:not([slot='overflow']) {
+    position: relative;
+  }
+
+  /* The full-width underlay band is replaced by the panel's own background */
+  #header-component .header__underlay-open {
+    display: none;
+  }
+
+  #header-component .menu-list__list-item:not([slot='overflow']) > .menu-list__submenu {
+    top: 100%;
+    inset-inline-start: 0;
+    width: max-content;
+    min-width: 220px;
+    max-width: 320px;
+    padding: 14px 0 0; /* transparent bridge so hover is not lost */
+    clip-path: none;
+    transition: none;
+  }
+
+  #header-component .menu-list__submenu .menu-list__submenu-inner {
+    display: block;
+    transform: none;
+    padding: 10px 0;
+    max-height: none;
+    overflow: visible;
+    background: var(--fe-page, #fff);
+    border: 1px solid var(--fe-border, #e2e2e2);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+  }
+
+  #header-component .menu-list__submenu .mega-menu,
+  #header-component .menu-list__submenu .mega-menu__grid {
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  #header-component .menu-list__submenu .mega-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  #header-component .menu-list__submenu .mega-menu__column {
+    width: 100%;
+    grid-column: auto;
+  }
+
+  #header-component .menu-list__submenu .mega-menu__link {
+    display: flex;
+    width: 100%;
+    padding: 10px 22px;
+    white-space: nowrap;
+  }
+
+  #header-component .menu-list__submenu .mega-menu__link:hover {
+    background: var(--fe-surface, #f2f2f2);
+  }
+}
