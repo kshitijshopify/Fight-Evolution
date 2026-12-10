@@ -9,6 +9,7 @@
     assign source = collection
   endif
   assign desc = source.description
+  assign tc = block.settings.text_color
   assign word_limit = block.settings.word_limit | default: 20
   assign word_count = desc | strip_html | split: ' ' | size
 -%}
@@ -16,6 +17,7 @@
   <div
     class="fe-clamp{% if word_count > word_limit %} fe-clamp--long{% endif %}"
     data-fe-clamp
+    {% if tc != blank %}style="color: {{ tc }}; --fe-clamp-color: {{ tc }};"{% endif %}
     {{ block.shopify_attributes }}
   >
     <div class="fe-clamp__text rte" id="fe-clamp-{{ block.id }}">{{ desc }}</div>
@@ -46,10 +48,10 @@
   .fe-clamp:not(.is-open) .fe-clamp__text > * { display: inline; margin: 0; }
   .fe-clamp__toggle {
     margin-top: 6px; padding: 0; background: none; border: 0; cursor: pointer;
-    font: inherit; font-weight: 600; font-size: 0.875rem; color: var(--fe-accent-deep, #3b7080);
+    font: inherit; font-weight: 600; font-size: 0.875rem; color: var(--fe-clamp-color, var(--fe-accent-deep, #3b7080));
     text-decoration: underline; text-underline-offset: 3px;
   }
-  .fe-clamp__toggle:hover { color: var(--fe-ink, #111); }
+  .fe-clamp__toggle:hover { opacity: 0.75; }
 {% endstylesheet %}
 
 {% javascript %}
@@ -81,7 +83,8 @@
   "name": "FE collection description",
   "tag": null,
   "settings": [
-    { "type": "range", "id": "word_limit", "label": "Show Read more above this many words", "min": 10, "max": 60, "step": 1, "default": 20 }
+    { "type": "range", "id": "word_limit", "label": "Show Read more above this many words", "min": 10, "max": 60, "step": 1, "default": 20 },
+    { "type": "color", "id": "text_color", "label": "Text color (leave empty for default)" }
   ],
   "presets": [{ "name": "FE collection description" }]
 }
