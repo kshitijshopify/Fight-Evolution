@@ -27,7 +27,7 @@
     </div>
 
     <div class="fe-partner-hero__inner">
-      <div class="fe-partner-hero__logo">
+      <div class="fe-partner-hero__logo" role="button" tabindex="0" aria-label="View {{ p_name | escape }} logo larger" onclick="this.parentNode.querySelector('.fe-logo-dialog').showModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
         {%- if logo != blank -%}
           {{ logo | image_url: width: 280 | image_tag: alt: '' }}
         {%- else -%}
@@ -35,7 +35,7 @@
         {%- endif -%}
       </div>
 
-      <div class="fe-partner-hero__row">
+      <dialog class="fe-logo-dialog" onclick="this.close()">{%- if logo != blank -%}{{ logo | image_url: width: 900 | image_tag: alt: p_name }}{%- else -%}<span aria-hidden="true">{{ p_name | slice: 0 }}</span>{%- endif -%}</dialog><div class="fe-partner-hero__row">
         <div class="fe-partner-hero__main">
           {%- if mf.partner_type.value != blank -%}
             <span class="fe-label">{{ mf.partner_type.value }} · Official partner</span>
@@ -112,7 +112,7 @@
     border: 1px solid var(--fe-border); background: var(--fe-surface); color: inherit;
   }
   .fe-icon-link:hover { border-color: var(--fe-accent-deep); color: var(--fe-accent-deep); }
-  .fe-share { min-height: 44px; }
+  .fe-share { min-height: 44px; } .fe-partner-hero__logo { cursor: zoom-in; transition: transform .2s ease; } .fe-partner-hero__logo:hover { transform: scale(1.06); } .fe-logo-dialog { border: 0; padding: 0; background: transparent; max-width: 90vw; max-height: 90vh; overflow: visible; } .fe-logo-dialog::backdrop { background: rgba(0,0,0,.8); } .fe-logo-dialog img { display: block; width: min(80vmin, 560px); height: auto; border-radius: 50%; } .fe-logo-dialog span { display: grid; place-items: center; width: min(80vmin, 360px); aspect-ratio: 1; border-radius: 50%; background: var(--fe-surface-2); font-size: 6rem; font-weight: 700; cursor: zoom-out; }
 {% endstylesheet %}
 
 {% schema %}
