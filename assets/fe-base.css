@@ -222,4 +222,4 @@
 .menu-drawer__menu--mainlist, .menu-drawer__menu.has-submenu { display: flex; flex-direction: column; } .menu-drawer__menu li:has(a[href$="/pages/create-your-collection"]) { order: 99; border: 0; } .menu-drawer__menu-item--mainlist[href$="/pages/create-your-collection"] { font-size: 0.875rem; white-space: nowrap; }
 .fe-header-cta { display: none; }
 @media (min-width: 750px) { .menu-list__submenu { top: 54px !important; } .menu-list__submenu .menu-list__link, .menu-list__submenu a { font-size: 16px; } } .menu-drawer__menu .menu-drawer__menu-item--mainlist:not([href$="/pages/create-your-collection"]) { font-size: 26px; }
-#header-component .action__cart { color: var(--fe-accent-deep, #3b7080); } #header-component .cart-bubble__background { background-color: var(--fe-accent-deep, #3b7080); } #header-component .cart-bubble__text { color: #fff; }
+#header-component .cart-bubble__background { background-color: var(--fe-accent-deep, #3b7080); } #header-component .cart-bubble__text { color: #fff; }
