@@ -221,3 +221,4 @@
 /* Header menu fonts come from the header Menu block settings in the customizer; only spacing lives here */
 #header-component .menu-list__link { letter-spacing: 0.08em; }
 .menu-drawer__menu-item--mainlist[href$="/pages/create-your-collection"] { background: var(--fe-accent-deep, #3b7080); color: #fff; justify-content: center; text-align: center; text-transform: uppercase; letter-spacing: 0.1em; padding: 14px 16px; margin-top: 16px; }
+.menu-drawer__menu--mainlist, .menu-drawer__menu.has-submenu { display: flex; flex-direction: column; } .menu-drawer__menu .menu-drawer__list-item:has(a[href$="/pages/create-your-collection"]) { order: 99; border: 0; } .menu-drawer__menu-item--mainlist[href$="/pages/create-your-collection"] { font-size: 0.875rem; white-space: nowrap; }
