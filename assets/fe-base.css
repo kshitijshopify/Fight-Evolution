@@ -194,7 +194,6 @@
 
 /* Header refresh: teal base line, bold menu, CTA button */
 #header-component { border-bottom: 3px solid var(--fe-accent-deep, #3b7080); }
-#header-component .menu-list__link { font-family: var(--font-heading--family); font-weight: 600; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; }
 #header-component .menu-list__link-title { padding-block: 6px; border-bottom: 2px solid transparent; }
 #header-component .menu-list__link:hover .menu-list__link-title, #header-component .menu-list__link--active .menu-list__link-title { border-bottom-color: var(--fe-accent-deep, #3b7080); }
 #header-component .menu-list__link[href$="/pages/create-your-collection"] .menu-list__link-title { background: var(--fe-accent-deep, #3b7080); color: #fff; padding: 12px 20px; border-bottom-color: transparent; }
@@ -207,17 +206,18 @@
 .shopify-section-group-footer-group .menu__details a:hover { color: var(--fe-accent-deep, #3b7080); }
 
 /* Header menu: body font, 14px, padded, vertically centred */
-#header-component .menu-list__link { font-family: var(--font-body--family); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; }
 #header-component .menu-list__link-title { padding: 8px 14px; }
 #header-component .menu-list__list, #header-component .menu-list__list-item { align-items: center; }
 #header-component .menu-list__link[href$="/pages/create-your-collection"] .menu-list__link-title { padding: 11px 20px; font-weight: 600; }
 #header-component .menu-list__list-item:has(a[href$="/pages/create-your-collection"]) { margin-inline: 12px 28px; }
 
 /* Header per reference: condensed uppercase 14px menu, icons then CTA at far right */
-#header-component .menu-list__link { font-family: var(--font-heading--family); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 #header-component .menu-list__link-title { padding: 6px 0; }
 #header-component .menu-list__list-item { margin-inline: 16px; }
 @media (min-width: 750px) { #header-component .menu-list__list-item:has(a[href$="/pages/create-your-collection"]) { display: none; } .fe-header-cta { display: inline-flex; align-items: center; align-self: center; white-space: nowrap; background: var(--fe-accent-deep, #3b7080); color: #fff; font-family: var(--font-heading--family); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 20px; margin-left: 20px; text-decoration: none; } .fe-header-cta:hover { opacity: 0.88; } }
 @media (max-width: 749px) { .fe-header-cta { display: none; } }
 @media (min-width: 750px) { #header-component search-button { margin-left: 28px; } #header-component header-actions { margin-left: 4px; } }
-#header-component .menu-list__link { font-family: var(--font-subheading--family); font-weight: 400; }
+
+/* Header menu fonts come from the header Menu block settings in the customizer; only spacing lives here */
+#header-component .menu-list__link { letter-spacing: 0.08em; }
+.menu-drawer__menu-item--mainlist[href$="/pages/create-your-collection"] { background: var(--fe-accent-deep, #3b7080); color: #fff; justify-content: center; text-align: center; text-transform: uppercase; letter-spacing: 0.1em; padding: 14px 16px; margin-top: 16px; }
