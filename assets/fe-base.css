@@ -191,3 +191,12 @@
     background: var(--fe-surface, #f2f2f2);
   }
 }
+
+/* Header refresh: teal base line, bold menu, CTA button */
+#header-component { border-bottom: 3px solid var(--fe-accent-deep, #3b7080); }
+#header-component .menu-list__link { font-family: var(--font-heading--family); font-weight: 600; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; }
+#header-component .menu-list__link-title { padding-block: 6px; border-bottom: 2px solid transparent; }
+#header-component .menu-list__link:hover .menu-list__link-title, #header-component .menu-list__link--active .menu-list__link-title { border-bottom-color: var(--fe-accent-deep, #3b7080); }
+#header-component .menu-list__link[href$="/pages/create-your-collection"] .menu-list__link-title { background: var(--fe-accent-deep, #3b7080); color: #fff; padding: 12px 20px; border-bottom-color: transparent; }
+#header-component .menu-list__list-item:has(a[href$="/pages/create-your-collection"]) { order: 99; margin-left: 12px; }
+@media (min-width: 750px) { #header-component { --header-height: 88px; } }
