@@ -35,6 +35,7 @@
       "blocks": {
         "fe_text_1": {
           "type": "text",
+        "disabled": true,
           "settings": {
             "text": "<p>Fight Evolution Clothing</p>",
             "width": "100%",
