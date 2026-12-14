@@ -1,0 +1,28 @@
+{%- assign current = closest.product | default: product -%}
+{%- assign files = current.metafields.custom.size_guide.value -%}
+{%- assign sample = false -%}
+{%- if files == blank and block.settings.show_sample -%}{%- assign sample = true -%}{%- endif -%}
+{%- if files != blank -%}
+  <div class="fe-sg" {{ block.shopify_attributes }}>
+    {%- for f in files -%}
+      {%- if f.media_type == 'image' -%}
+        {%- assign sg_alt = current.title | append: ' size guide' -%}
+        <a href="{{ f | image_url: width: 1800 }}" target="_blank" rel="noopener">{{ f | image_url: width: 900 | image_tag: loading: 'lazy', alt: sg_alt }}</a>
+      {%- else -%}
+        <a class="fe-sg__file" href="{{ f.url }}" target="_blank" rel="noopener">Download size guide</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- elsif sample -%}
+  <div class="fe-sg" {{ block.shopify_attributes }}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-label="Sample size guide" font-family="Arial, sans-serif"><rect width="900" height="480" fill="#ffffff"/><text x="40" y="64" font-size="32" font-weight="700" fill="#0f1112">SIZE GUIDE (SAMPLE)</text><text x="40" y="98" font-size="16" fill="#666666">Measurements in cm, taken flat</text><rect x="40" y="130" width="820" height="52" fill="#0f1112"/><g font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle"><text x="400" y="164">S</text><text x="500" y="164">M</text><text x="600" y="164">L</text><text x="700" y="164">XL</text><text x="800" y="164">XXL</text></g><rect x="40" y="182" width="820" height="60" fill="#f1f1f1"/><rect x="40" y="302" width="820" height="60" fill="#f1f1f1"/><g font-size="20" fill="#0f1112"><text x="60" y="220">Body width</text><text x="60" y="280">Body length</text><text x="60" y="340">Sleeve length</text></g><g font-size="20" fill="#0f1112" text-anchor="middle"><text x="400" y="220">50</text><text x="500" y="220">53</text><text x="600" y="220">56</text><text x="700" y="220">59</text><text x="800" y="220">62</text><text x="400" y="280">69</text><text x="500" y="280">71</text><text x="600" y="280">73</text><text x="700" y="280">75</text><text x="800" y="280">77</text><text x="400" y="340">20</text><text x="500" y="340">21</text><text x="600" y="340">22</text><text x="700" y="340">23</text><text x="800" y="340">24</text></g><text x="40" y="420" font-size="16" fill="#666666">Placeholder chart. Replace it by adding your own images to the product Size guide field.</text></svg><p class="fe-muted">Sample size guide. Add images to the product's Size guide field to replace it.</p></div>
+{%- elsif request.design_mode -%}
+  <p class="fe-muted" {{ block.shopify_attributes }}>Size guide: shows the images added to the product's Size guide field.</p>
+{%- endif -%}
+{% stylesheet %}
+  .fe-sg { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+  .fe-sg img, .fe-sg svg { width: 100%; height: auto; display: block; }
+  .fe-sg p { margin: 0; font-size: 0.8125rem; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "FE size guide", "tag": null, "settings": [{ "type": "checkbox", "id": "show_sample", "label": "Show sample guide when a product has no size guide", "default": true }], "presets": [{ "name": "FE size guide" }] }
+{% endschema %}

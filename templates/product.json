@@ -330,7 +330,7 @@
                     "fe_garment_28"
                   ]
                 },
-                "fe_row_31": {
+                "fe_row_sg": { "type": "_accordion-row", "settings": { "heading": "Size guide", "open_by_default": false }, "blocks": { "fe_sg_1": { "type": "fe-size-guide", "settings": {}, "blocks": {} } }, "block_order": ["fe_sg_1"] }, "fe_row_31": {
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Print & embroidery",
@@ -395,7 +395,7 @@
               },
               "block_order": [
                 "fe_row_27",
-                "fe_row_29",
+                "fe_row_29", "fe_row_sg",
                 "fe_row_31",
                 "fe_row_33",
                 "fe_row_35"
