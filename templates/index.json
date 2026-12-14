@@ -36,7 +36,7 @@
         "fe_text_1": {
           "type": "text",
           "settings": {
-            "text": "<p>For fighters, gyms and promotions</p>",
+            "text": "<p>Fight Evolution Clothing</p>",
             "width": "100%",
             "type_preset": "h6",
             "text_color": "#FFFFFF"
@@ -624,7 +624,7 @@
             "fe_text_20": {
               "type": "text",
               "settings": {
-                "text": "<p>For fighters, gyms and promotions</p>",
+                "text": "<p>Fight Evolution Clothing</p>",
                 "width": "100%",
                 "type_preset": "h6",
                 "text_color": "#538EA0"
