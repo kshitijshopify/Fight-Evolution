@@ -205,3 +205,10 @@
 .shopify-section-group-footer-group:first-child { border-top: 3px solid var(--fe-accent-deep, #3b7080); }
 .shopify-section-group-footer-group .menu__heading__default, .shopify-section-group-footer-group .menu__heading__accordion { text-transform: uppercase; letter-spacing: 0.12em; color: var(--fe-accent-deep, #3b7080); }
 .shopify-section-group-footer-group .menu__details a:hover { color: var(--fe-accent-deep, #3b7080); }
+
+/* Header menu: body font, 14px, padded, vertically centred */
+#header-component .menu-list__link { font-family: var(--font-body--family); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; }
+#header-component .menu-list__link-title { padding: 8px 14px; }
+#header-component .menu-list__list, #header-component .menu-list__list-item { align-items: center; }
+#header-component .menu-list__link[href$="/pages/create-your-collection"] .menu-list__link-title { padding: 11px 20px; font-weight: 600; }
+#header-component .menu-list__list-item:has(a[href$="/pages/create-your-collection"]) { margin-inline: 12px 28px; }
