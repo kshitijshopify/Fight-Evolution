@@ -1,0 +1,137 @@
+{
+  "sections": {
+    "fe_intro": {
+      "type": "hero",
+      "settings": {
+        "media_type_1": "image",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": true,
+        "overlay_color": "#0F1112B3",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 100,
+        "padding-block-end": 72,
+        "image_1": "shopify://shop_images/fe-partner-banner-gym-ring.jpg"
+      },
+      "blocks": {
+        "fe_text_49": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Partnerships and collaborations</p>",
+            "width": "100%",
+            "type_preset": "h6",
+            "text_color": "#538EA0"
+          },
+          "blocks": {}
+        },
+        "fe_text_50": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Let's collaborate.</h1>",
+            "width": "100%",
+            "type_preset": "h1",
+            "text_color": "#FFFFFF",
+            "max_width": "normal"
+          },
+          "blocks": {}
+        },
+        "fe_text_51": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Fighter, gym, promotion or brand - tell us who you are and what you have in mind, and we will be in touch.</p>",
+            "width": "100%",
+            "type_preset": "rte",
+            "text_color": "#FFFFFF",
+            "max_width": "narrow"
+          },
+          "blocks": {}
+        },
+        "fe_button_52": {
+          "type": "button",
+          "settings": {
+            "label": "Send a message",
+            "link": "#enquire",
+            "style_class": "button-custom",
+            "custom_button_background": "#3B7080",
+            "custom_button_text": "#FFFFFF",
+            "custom_button_border": "#3B7080"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "fe_text_49",
+        "fe_text_50",
+        "fe_text_51",
+        "fe_button_52"
+      ]
+    },
+    "fe_enquire": {
+      "type": "section",
+      "settings": {
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "gap": 20,
+        "padding-block-start": 88,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "fe_text_77": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Collaboration enquiry</h2>",
+            "width": "100%",
+            "type_preset": "h2"
+          },
+          "blocks": {}
+        },
+        "fe_text_78": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share a few details and we will get back to you.</p>",
+            "width": "100%",
+            "type_preset": "rte"
+          },
+          "blocks": {}
+        },
+        "fe_form_79": {
+          "type": "fe-enquiry-form",
+          "settings": {
+            "form_name": "Collaboration enquiry",
+            "button_label": "Send message",
+            "success_heading": "Thanks - we've got your message.",
+            "success_text": "We'll be in touch soon to talk about the collaboration."
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "fe_text_77",
+        "fe_text_78",
+        "fe_form_79"
+      ]
+    }
+  },
+  "order": [
+    "fe_intro",
+    "fe_enquire"
+  ]
+}

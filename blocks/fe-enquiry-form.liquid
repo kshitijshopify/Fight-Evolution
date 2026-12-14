@@ -10,12 +10,12 @@
       {%- if form.errors -%}
         <div class="fe-enquiry__errors" role="alert">{{ form.errors | default_errors }}</div>
       {%- endif -%}
-      <input type="hidden" name="contact[Form]" value="Create Your Collection enquiry">
+      <input type="hidden" name="contact[Form]" value="{{ block.settings.form_name }}">
 
       <fieldset class="fe-enquiry__types">
         <legend>I'm a <span aria-hidden="true">*</span></legend>
-        {%- assign types = 'Fighter,Gym,Promotion' | split: ',' -%}
-        {%- for t in types -%}
+        {%- assign types = block.settings.partner_types | split: ',' -%}
+        {%- for t_raw in types -%}{%- assign t = t_raw | strip -%}
           <label class="fe-enquiry__type">
             <input type="radio" name="contact[Partner type]" value="{{ t }}" required {% if forloop.first %}checked{% endif %}>
             <span>{{ t }}</span>
@@ -82,6 +82,8 @@
     { "type": "text", "id": "note", "label": "Note under button", "default": "We'll get back to you within a few business days." },
     { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Thanks - we've got your enquiry." },
     { "type": "text", "id": "success_text", "label": "Success text", "default": "We'll be in touch soon to talk about your collection." },
+    { "type": "text", "id": "form_name", "label": "Form name (shown in the email)", "default": "Create Your Collection enquiry" },
+    { "type": "text", "id": "partner_types", "label": "Partner types (comma separated)", "default": "Fighter,Gym,Promotion" },
     { "type": "paragraph", "content": "Submissions are emailed to the store's sender email (Settings → Notifications). Shopify doesn't store contact-form submissions in Admin." }
   ],
   "presets": [{ "name": "FE enquiry form" }]

@@ -3,7 +3,7 @@
     "main": {
       "type": "fe-page-split",
       "settings": {
-        "image_position": "left"
+        
       }
     }
   },
