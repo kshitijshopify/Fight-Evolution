@@ -53,7 +53,10 @@
             "heading": "Shop",
             "heading_preset": "h6",
             "link_preset": "paragraph",
-            "menu_spacing": 10
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
           },
           "blocks": {}
         },
@@ -64,7 +67,10 @@
             "heading": "Partners",
             "heading_preset": "h6",
             "link_preset": "paragraph",
-            "menu_spacing": 10
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
           },
           "blocks": {}
         },
@@ -75,7 +81,10 @@
             "heading": "Help",
             "heading_preset": "h6",
             "link_preset": "paragraph",
-            "menu_spacing": 10
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
           },
           "blocks": {}
         },
