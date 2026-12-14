@@ -220,3 +220,4 @@
 @media (min-width: 750px) { #header-component .menu-list__list-item:has(a[href$="/pages/create-your-collection"]) { display: none; } .fe-header-cta { display: inline-flex; align-items: center; align-self: center; white-space: nowrap; background: var(--fe-accent-deep, #3b7080); color: #fff; font-family: var(--font-heading--family); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 20px; margin-left: 20px; text-decoration: none; } .fe-header-cta:hover { opacity: 0.88; } }
 @media (max-width: 749px) { .fe-header-cta { display: none; } }
 @media (min-width: 750px) { #header-component header-actions { margin-left: 28px; } }
+#header-component .menu-list__link { font-family: var(--font-subheading--family); font-weight: 400; }
