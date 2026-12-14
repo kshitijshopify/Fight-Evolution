@@ -24,7 +24,7 @@
             "fe_brand_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Clothing and merchandise for combat sports. Proudly Australian.</p>",
+                "text": "<p>Clothing and merchandise built for the fight world.</p>",
                 "width": "100%",
                 "type_preset": "rte"
               },
