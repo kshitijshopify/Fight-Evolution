@@ -21,7 +21,11 @@
   assign types = ''
   for k in sorted_keys
     assign idx = k | split: '|' | last | plus: 0
-    assign e = all_events[idx]
+    for ev in all_events
+      if forloop.index0 == idx
+        assign e = ev
+      endif
+    endfor
     assign s = e.state.value | append: ','
     assign t = e.event_type.value | append: ','
     unless states contains s
@@ -67,7 +71,9 @@
     <div class="fe-events__grid">
       {%- for k in sorted_keys limit: limit -%}
         {%- assign idx = k | split: '|' | last | plus: 0 -%}
-        {%- render 'fe-event-card', event: all_events[idx] -%}
+        {%- for ev in all_events -%}
+          {%- if forloop.index0 == idx -%}{%- render 'fe-event-card', event: ev -%}{%- endif -%}
+        {%- endfor -%}
       {%- endfor -%}
     </div>
     <p class="fe-muted" data-fe-empty hidden>No upcoming events match those filters.</p>
