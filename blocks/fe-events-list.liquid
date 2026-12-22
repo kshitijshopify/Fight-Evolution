@@ -98,6 +98,12 @@
   .fe-event-card__body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
   .fe-event-card__name { margin: 0; }
   .fe-event-card__meta, .fe-event-card__desc { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+  .fe-event-card__socials { display: flex; gap: 8px; margin-top: 4px; }
+  .fe-event-card__social {
+    width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid var(--fe-border); background: var(--fe-surface); color: inherit;
+  }
+  .fe-event-card__social:hover { border-color: var(--fe-accent-deep); color: var(--fe-accent-deep); }
   .fe-event-card__cta { margin-top: auto; align-self: flex-start; }
   .fe-event-card__desc + .fe-event-card__cta, .fe-event-card__meta + .fe-event-card__cta { margin-top: 12px; }
 {% endstylesheet %}
