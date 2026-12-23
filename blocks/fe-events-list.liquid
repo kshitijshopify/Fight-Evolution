@@ -93,17 +93,20 @@
   .fe-events__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
   .fe-event-card { display: flex; flex-direction: column; background: var(--fe-surface); border: 1px solid var(--fe-border); }
   .fe-event-card[hidden] { display: none; }
-  .fe-event-card__poster { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--fe-surface-2); }
-  .fe-event-card__poster img, .fe-event-card__poster svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fe-event-card__poster { position: relative; overflow: hidden; background: var(--fe-surface-2); }
+  .fe-event-card__poster img { width: 100%; height: auto; max-height: 560px; object-fit: contain; display: block; }
+  .fe-event-card__poster svg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   .fe-event-card__date {
     position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; align-items: center;
     min-width: 56px; padding: 8px 6px; background: var(--fe-accent-deep); color: #fff; line-height: 1;
   }
   .fe-event-card__day { font-family: var(--font-heading--family); font-weight: 700; font-size: 1.5rem; }
-  .fe-event-card__month { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; color: var(--fe-accent); }
+  .fe-event-card__month { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; color: #fff; font-weight: 700; }
   .fe-event-card__body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
   .fe-event-card__name { margin: 0; }
   .fe-event-card__meta, .fe-event-card__desc { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+  .fe-event-card .fe-label { font-size: 0.8125rem; font-weight: 700; color: var(--fe-accent-deep); }
+  .fe-event-card .fe-event-card__meta { color: #2a2e30; }
   .fe-event-card__socials { display: flex; gap: 8px; margin-top: 4px; }
   .fe-event-card__social {
     width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
