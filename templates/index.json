@@ -1062,7 +1062,7 @@
             "fe_text_21": {
               "type": "text",
               "settings": {
-                "text": "<h2>Create your own collection.</h2>",
+                "text": "<h2>Create your collection.</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1087,7 +1087,7 @@
             "fe_text_22": {
               "type": "text",
               "settings": {
-                "text": "<p>We help set up your merchandise collection and handle production, checkout and fulfilment. You promote it to your supporters and earn commission on eligible sales.</p>",
+                "text": "<p>Your own merchandise collection, without the hassle of managing stock, production, orders or fulfilment.</p>",
                 "width": "100%",
                 "max_width": "narrow",
                 "alignment": "left",
@@ -1112,7 +1112,7 @@
             "fe_button_23": {
               "type": "button",
               "settings": {
-                "label": "Create Your Collection",
+                "label": "Become a partner",
                 "link": "/pages/create-your-collection",
                 "open_in_new_tab": false,
                 "style_class": "button-custom",
