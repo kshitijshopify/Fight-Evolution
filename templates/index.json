@@ -907,7 +907,7 @@
             "fe_text_17": {
               "type": "text",
               "settings": {
-                "text": "<h2>Built for the Fight World.</h2>",
+                "text": "<h1><strong>For the People Behind the Sport.</strong></h1>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -932,7 +932,7 @@
             "fe_text_18": {
               "type": "text",
               "settings": {
-                "text": "<p>Fight Evolution is a clothing and merchandise brand with a wider purpose: to create opportunities, increase visibility and contribute to the growth of combat sports.</p><p>Through our own clothing and merchandise partnerships, we help fighters, gyms and promotions develop their brands, connect with supporters and generate additional income.</p>",
+                "text": "<p>Fight Evolution was founded through years of involvement in combat sports and an appreciation for the people, culture and community surrounding them.</p><p>We believe merchandise is more than just clothing. It’s a way to represent your gym, support your favourite fighter and express your connection to the sport.</p><p>Alongside our own clothing range, we offer fighters, gyms and promotions the opportunity to create their own merchandise collections without the need to manage stock, production or fulfilment.</p><p>Our aim is to build a business that benefits both the people who support combat sports and those who dedicate themselves to it.</p><p>Merchandise is our starting point, with ambitions to explore other opportunities within combat sports as Fight Evolution grows.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
