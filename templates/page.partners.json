@@ -1,77 +1,176 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "section",
-      "settings": {
-        "gap": 16,
-        "padding-block-start": 56,
-        "padding-block-end": 32
-      },
       "blocks": {
         "fe_text_36": {
           "type": "text",
           "settings": {
             "text": "<h1>{{ closest.page.title }}</h1>",
             "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
             "type_preset": "h1",
-            "max_width": "normal"
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
         "fe_pcontent_37": {
           "type": "page-content",
-          "settings": {},
+          "settings": {
+            "text_color": ""
+          },
           "blocks": {}
         }
       },
       "block_order": [
         "fe_text_36",
         "fe_pcontent_37"
-      ]
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 56,
+        "padding-block-end": 32
+      }
     },
     "fe_directory": {
       "type": "section",
-      "settings": {
-        "padding-block-start": 0,
-        "padding-block-end": 80
-      },
       "blocks": {
         "fe_dir_38": {
           "type": "fe-partner-directory",
-          "settings": {},
+          "settings": {
+            "show_search": true
+          },
           "blocks": {}
         }
       },
       "block_order": [
         "fe_dir_38"
-      ]
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 80
+      }
     },
     "fe_cta": {
       "type": "section",
-      "settings": {
-        "background_color": "#111111",
-        "gap": 16,
-        "padding-block-start": 64,
-        "padding-block-end": 64
-      },
       "blocks": {
         "fe_text_39": {
           "type": "text",
           "settings": {
-            "text": "<h2>Run a gym, fight or promote?</h2>",
+            "text": "<h2>Become a partner</h2>",
             "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
             "type_preset": "h2",
-            "text_color": "#FFFFFF"
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
         "fe_text_40": {
           "type": "text",
           "settings": {
-            "text": "<p>Get your own profile and merchandise collection - we handle production and fulfilment.</p>",
+            "text": "<p>Build your brand, connect with your supporters and generate additional income through your own merchandise collection. We handle the rest.</p>",
             "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
             "type_preset": "rte",
-            "text_color": "#FFFFFF"
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
@@ -80,10 +179,16 @@
           "settings": {
             "label": "Create Your Collection",
             "link": "/pages/create-your-collection",
+            "open_in_new_tab": false,
             "style_class": "button-custom",
-            "custom_button_background": "#3B7080",
-            "custom_button_text": "#FFFFFF",
-            "custom_button_border": "#3B7080"
+            "custom_button_background": "#3b7080",
+            "custom_button_text": "#ffffff",
+            "custom_button_border": "#3b7080",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
           },
           "blocks": {}
         }
@@ -92,7 +197,35 @@
         "fe_text_39",
         "fe_text_40",
         "fe_button_41"
-      ]
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#111111",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
     }
   },
   "order": [
