@@ -278,7 +278,7 @@
                 "fe_text_55": {
                   "type": "text",
                   "settings": {
-                    "text": "<h4>Get in touch</h4><p>Tell us who you are and what you have in mind.</p>",
+                    "text": "<h4>Get in touch</h4><p>Tell us about yourself, your brand and what you have in mind.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -373,7 +373,7 @@
                 "fe_text_58": {
                   "type": "text",
                   "settings": {
-                    "text": "<h4>We build your collection</h4><p>We work with you on your merchandise and set up your profile and collection page.</p>",
+                    "text": "<h4>We build your collection</h4><p>We work with you to develop your merchandise and set up your dedicated profile and collection.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -468,7 +468,7 @@
                 "fe_text_61": {
                   "type": "text",
                   "settings": {
-                    "text": "<h4>You share it</h4><p>Promote your collection with your own link and QR code.</p>",
+                    "text": "<h4>Share your collection</h4><p>Promote your merchandise to your supporters using your dedicated link and QR code.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -563,7 +563,7 @@
                 "fe_text_64": {
                   "type": "text",
                   "settings": {
-                    "text": "<h4>We handle the rest</h4><p>Production, checkout, shipping and customer service - all done by Fight Evolution.</p>",
+                    "text": "<h4>We handle the rest</h4><p>We manage production, orders, shipping and customer service while you earn commission on eligible sales.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
