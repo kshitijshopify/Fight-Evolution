@@ -303,7 +303,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>New Arrivals</h2>",
+                "text": "<h2>FEATURED PRODUCTS</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1139,13 +1139,13 @@
           "type": "fe-numbered-list",
           "settings": {
             "title_1": "A dedicated profile and collection",
-            "text_1": "Your own page on Fight Evolution, with your merchandise front and centre.",
-            "title_2": "No stock or fulfilment burden",
-            "text_2": "We handle production, checkout, shipping and customer service.",
-            "title_3": "Potential additional income",
+            "text_1": "Your own page to showcase your brand and official merchandise.",
+            "title_2": "No stock to manage",
+            "text_2": "No need to purchase stock upfront, manage inventory or worry about keeping the right sizes in stock.",
+            "title_3": "Additional income",
             "text_3": "Earn commission on eligible sales of your collection.",
             "title_4": "Direct links and QR codes",
-            "text_4": "A shareable link for socials, your gym wall or fight night.",
+            "text_4": "Easily share your collection online, at your gym or at events.",
             "title_5": "",
             "text_5": ""
           },
