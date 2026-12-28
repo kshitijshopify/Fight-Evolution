@@ -345,7 +345,7 @@
         "fe_text_46": {
           "type": "text",
           "settings": {
-            "text": "<h2>Run a gym, fight or promote?</h2>",
+            "text": "<h2>Become a partner</h2>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
@@ -370,7 +370,7 @@
         "fe_text_47": {
           "type": "text",
           "settings": {
-            "text": "<p>Get your own profile and merchandise collection - we handle production and fulfilment.</p>",
+            "text": "<p>Build your brand, connect with your supporters and generate additional income through your own merchandise collection. We handle the rest.</p>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
