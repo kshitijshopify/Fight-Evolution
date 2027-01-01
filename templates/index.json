@@ -214,18 +214,18 @@
         "fe_usp_7": {
           "type": "fe-usp-columns",
           "settings": {
-            "icon_1": "clock",
-            "title_1": "Made to order",
-            "text_1": "Most items made to order and dispatched within 2–7 business days.",
-            "icon_2": "shipping",
-            "title_2": "Free shipping over $100",
-            "text_2": "Flat-rate $10 shipping across Australia on smaller orders.",
-            "icon_3": "exchange",
-            "title_3": "14-day size exchanges",
-            "text_3": "Exchange eligible unworn items within 14 days.",
-            "icon_4": "heart",
-            "title_4": "Supporting combat sports",
-            "text_4": "Every partner merchandise purchase supports the people behind the sport."
+            "icon_1": "quality",
+            "title_1": "Quality apparel",
+            "text_1": "Quality garments selected for comfort, fit and everyday wear",
+            "icon_2": "heart",
+            "title_2": "support the fight community",
+            "text_2": "Every partner merchandise purchase supports the partner behind it.",
+            "icon_3": "community",
+            "title_3": "PERSONALISED TEAM MERCH",
+            "text_3": "Customisation options for coaches, fighters and team members.",
+            "icon_4": "shipping",
+            "title_4": "FREE SHIPPING OVER $100",
+            "text_4": "Free Australian shipping on orders over $100."
           },
           "blocks": {}
         }
